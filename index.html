@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>온나 보드게임카페</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brown-deep: #3B2A1A;
+  --brown-mid: #6B4C2A;
+  --brown-light: #A07850;
+  --brown-pale: #C9A87C;
+  --cream: #F5ECD9;
+  --cream-dark: #E8D5B5;
+  --brick: #B85C38;
+  --brick-dark: #8B3E22;
+  --text-dark: #2A1A0E;
+  --text-mid: #5C3D1E;
+  --text-light: #8B6340;
+  --star-on: #D4A017;
+  --star-off: #DDD0B8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  max-width: 420px;
+  margin: 0 auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── 페이지 전환 ── */
+.page { display: none; min-height: 100vh; padding-bottom: 70px; }
+.page.active { display: block; }
+
+/* ── 공통 헤더 ── */
+.top-header {
+  background: var(--brown-deep);
+  padding: 18px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.back-btn { color: var(--brown-pale); font-size: 24px; cursor: pointer; line-height: 1; padding: 4px; }
+.header-title { font-family: 'Noto Serif KR', serif; font-size: 18px; color: var(--cream); font-weight: 600; letter-spacing: 2px; }
+.header-sub { font-size: 11px; color: var(--brown-pale); margin-left: auto; font-weight: 300; }
+
+/* ── 벽돌 구분선 ── */
+.brick-divider {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--brick) 0px, var(--brick) 38px, var(--brick-dark) 38px, var(--brick-dark) 40px, var(--brown-mid) 40px, var(--brown-mid) 78px, var(--brown-deep) 78px, var(--brown-deep) 80px);
+  opacity: 0.7;
+}
+
+/* ── 섹션 헤더 ── */
+.section-header { display: flex; align-items: center; gap: 10px; padding: 20px 20px 12px; }
+.sh-line { flex: 1; height: 1px; background: var(--brown-pale); opacity: 0.35; }
+.sh-title { font-family: 'Noto Serif KR', serif; font-size: 14px; color: var(--text-mid); font-weight: 600; letter-spacing: 2px; white-space: nowrap; }
+
+/* ── 하단 탭바 ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  background: var(--brown-deep);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 3px solid var(--brick);
+  z-index: 200;
+}
+.bn-item { padding: 10px 4px 12px; text-align: center; cursor: pointer; transition: background 0.2s; }
+.bn-item.active { background: rgba(184,92,56,0.25); }
+.bn-item:active { background: rgba(184,92,56,0.15); }
+.bn-icon { font-size: 18px; display: block; margin-bottom: 3px; }
+.bn-label { font-size: 9px; color: var(--brown-pale); font-weight: 300; letter-spacing: 0.5px; display: block; }
+.bn-item.active .bn-label { color: var(--brick); }
+
+/* ══════════════════════════════
+   홈 페이지
+══════════════════════════════ */
+.home-header {
+  background: var(--brown-deep);
+  padding: 22px 20px 18px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.home-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(255,255,255,0.03) 28px, rgba(255,255,255,0.03) 30px),
+    repeating-linear-gradient(90deg, transparent, transparent 58px, rgba(255,255,255,0.02) 58px, rgba(255,255,255,0.02) 60px);
+  pointer-events: none;
+}
+.cafe-badge { display: inline-block; background: var(--brick); color: var(--cream); font-size: 10px; letter-spacing: 3px; padding: 4px 12px; border-radius: 2px; margin-bottom: 10px; font-weight: 300; }
+.cafe-name { font-family: 'Noto Serif KR', serif; font-size: 34px; font-weight: 700; color: var(--cream); letter-spacing: 10px; line-height: 1; }
+.cafe-sub { font-size: 11px; color: var(--brown-pale); letter-spacing: 2px; margin-top: 8px; font-weight: 300; }
+.info-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--brown-deep); }
+.info-chip { background: var(--cream-dark); padding: 14px 8px; text-align: center; }
+.info-chip .ic-label { font-size: 9px; color: var(--text-light); letter-spacing: 1.5px; margin-bottom: 4px; display: block; }
+.info-chip .ic-value { font-size: 13px; color: var(--text-dark); font-weight: 500; }
+.hero { background: var(--brown-mid); padding: 28px 20px; text-align: center; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, var(--brick) 0px, var(--brick) 20px, var(--brick-dark) 20px, var(--brick-dark) 22px, var(--brown-pale) 22px, var(--brown-pale) 40px, var(--brown-mid) 40px, var(--brown-mid) 42px); }
+.hero-icon { font-size: 42px; margin-bottom: 12px; display: block; }
+.hero-title { font-family: 'Noto Serif KR', serif; font-size: 20px; color: var(--cream); font-weight: 600; margin-bottom: 8px; }
+.hero-desc { font-size: 13px; color: var(--brown-pale); line-height: 1.8; font-weight: 300; }
+.notice { margin: 0 20px 6px; background: var(--brick); border-radius: 6px; padding: 13px 16px; display: flex; align-items: flex-start; gap: 10px; }
+.notice-icon { font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+.notice-text { font-size: 12px; color: var(--cream); line-height: 1.6; font-weight: 300; }
+.notice-text strong { font-weight: 500; display: block; margin-bottom: 2px; font-size: 13px; }
+.hours-summary { margin: 0 20px 6px; background: white; border-radius: 10px; border: 1px solid var(--cream-dark); overflow: hidden; }
+.hs-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--cream-dark); }
+.hs-row:last-child { border-bottom: none; }
+.hs-day { font-size: 12px; color: var(--text-light); }
+.hs-time { font-size: 13px; font-weight: 500; color: var(--text-dark); }
+.hs-badge { font-size: 10px; background: var(--brick); color: var(--cream); padding: 3px 9px; border-radius: 3px; }
+.nav-tabs { padding: 0 20px 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nav-card { background: white; border: 1.5px solid var(--cream-dark); border-radius: 8px; padding: 18px 14px; cursor: pointer; position: relative; overflow: hidden; display: block; transition: border-color 0.2s, background 0.2s; }
+.nav-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--brick); opacity: 0; transition: opacity 0.2s; }
+.nav-card:active::before, .nav-card:hover::before { opacity: 1; }
+.nav-card:active, .nav-card:hover { border-color: var(--brown-pale); background: var(--cream); }
+.nc-icon { font-size: 24px; display: block; margin-bottom: 8px; }
+.nc-title { font-size: 14px; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 3px; }
+.nc-desc { font-size: 11px; color: var(--text-light); font-weight: 300; line-height: 1.4; }
+
+/* ══════════════════════════════
+   이용안내
+══════════════════════════════ */
+.hours-card { margin: 0 20px 6px; background: white; border-radius: 10px; border: 1px solid var(--cream-dark); overflow: hidden; }
+.hours-row { display: flex; align-items: center; padding: 13px 18px; border-bottom: 1px solid var(--cream-dark); gap: 12px; }
+.hours-row:last-child { border-bottom: none; }
+.hours-row.highlight { background: #FFF8F0; }
+.day-badge { font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 4px; min-width: 80px; text-align: center; flex-shrink: 0; }
+.day-badge.weekday { background: var(--cream-dark); color: var(--text-mid); }
+.day-badge.weekend { background: var(--brick); color: var(--cream); }
+.day-badge.closed { background: var(--brown-deep); color: var(--brown-pale); }
+.hours-time { font-size: 15px; font-weight: 500; color: var(--text-dark); }
+.hours-note { font-size: 11px; color: var(--text-light); margin-left: auto; font-weight: 300; }
+.price-main { margin: 0 20px 8px; background: var(--brown-deep); border-radius: 10px; padding: 20px; position: relative; overflow: hidden; }
+.price-main::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(255,255,255,0.025) 18px, rgba(255,255,255,0.025) 20px); pointer-events: none; }
+.price-label { font-size: 11px; color: var(--brown-pale); letter-spacing: 2px; font-weight: 300; margin-bottom: 6px; }
+.price-amount { font-family: 'Noto Serif KR', serif; font-size: 36px; color: var(--cream); font-weight: 700; line-height: 1; }
+.price-unit { font-size: 14px; color: var(--brown-pale); font-weight: 300; margin-left: 4px; }
+.price-tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.price-tag { font-size: 11px; background: rgba(255,255,255,0.1); color: var(--cream); padding: 4px 10px; border-radius: 20px; font-weight: 300; border: 1px solid rgba(255,255,255,0.15); }
+.price-tag.accent { background: var(--brick); border-color: var(--brick); }
+.price-sub-grid { margin: 0 20px 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.price-sub-card { background: white; border: 1px solid var(--cream-dark); border-radius: 8px; padding: 14px; }
+.psc-label { font-size: 10px; color: var(--text-light); letter-spacing: 1px; margin-bottom: 6px; display: block; }
+.psc-value { font-size: 13px; font-weight: 500; color: var(--text-dark); line-height: 1.5; }
+.reserve-banner { margin: 0 20px 6px; background: var(--cream-dark); border-radius: 8px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; border: 1px solid var(--brown-pale); }
+.reserve-icon { font-size: 30px; flex-shrink: 0; }
+.reserve-text .rt-title { font-size: 14px; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 3px; }
+.reserve-text .rt-sub { font-size: 12px; color: var(--text-light); font-weight: 300; line-height: 1.5; }
+.rules-card { margin: 0 20px 6px; background: white; border-radius: 10px; border: 1px solid var(--cream-dark); overflow: hidden; }
+.rule-item { display: flex; align-items: flex-start; gap: 12px; padding: 13px 18px; border-bottom: 1px solid var(--cream-dark); }
+.rule-item:last-child { border-bottom: none; }
+.rule-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brick); flex-shrink: 0; margin-top: 7px; }
+.rule-dot.ok { background: #5A9E6F; }
+.rule-text { font-size: 13px; color: var(--text-dark); line-height: 1.6; }
+.rule-sub { font-size: 11px; color: var(--text-light); display: block; margin-top: 2px; font-weight: 300; }
+.location-card { margin: 0 20px 6px; background: white; border-radius: 10px; border: 1px solid var(--cream-dark); overflow: hidden; }
+.map-placeholder { background: var(--cream-dark); height: 120px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+.map-placeholder:hover, .map-placeholder:active { background: #DEC89E; }
+.map-icon { font-size: 30px; }
+.map-label { font-size: 12px; color: var(--text-light); font-weight: 300; }
+.location-info { padding: 14px 18px; }
+.loc-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.loc-row:last-child { margin-bottom: 0; }
+.loc-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.loc-text { font-size: 13px; color: var(--text-dark); line-height: 1.6; }
+.loc-sub { font-size: 11px; color: var(--text-light); display: block; margin-top: 1px; font-weight: 300; }
+.faq-list { margin: 0 20px 6px; }
+.faq-item { background: white; border: 1px solid var(--cream-dark); border-radius: 8px; margin-bottom: 8px; overflow: hidden; cursor: pointer; }
+.faq-q { display: flex; align-items: center; gap: 10px; padding: 14px 16px; transition: background 0.2s; }
+.faq-item.open .faq-q { background: #FFF8F0; }
+.faq-q-badge { font-size: 12px; font-weight: 600; color: var(--brick); flex-shrink: 0; width: 18px; }
+.faq-q-text { font-size: 13px; font-weight: 500; color: var(--text-dark); flex: 1; line-height: 1.4; }
+.faq-arrow { font-size: 11px; color: var(--text-light); transition: transform 0.2s; flex-shrink: 0; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-a { display: none; padding: 12px 16px 14px 44px; font-size: 12px; color: var(--text-mid); line-height: 1.7; font-weight: 300; border-top: 1px solid var(--cream-dark); background: #FFFCF8; }
+.faq-item.open .faq-a { display: block; }
+
+/* ══════════════════════════════
+   메뉴
+══════════════════════════════ */
+.order-notice { margin: 10px 20px 4px; background: var(--brown-deep); border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+.on-text { font-size: 12px; color: var(--cream); font-weight: 300; line-height: 1.5; }
+.on-text strong { font-weight: 500; color: var(--brown-pale); }
+.cat-scroll { display: flex; gap: 6px; padding: 10px 20px; overflow-x: auto; scrollbar-width: none; }
+.cat-scroll::-webkit-scrollbar { display: none; }
+.cat-tab { flex-shrink: 0; padding: 7px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; border: 1.5px solid var(--cream-dark); background: white; color: var(--text-light); transition: all 0.15s; white-space: nowrap; }
+.cat-tab.active { background: var(--brown-deep); color: var(--cream); border-color: var(--brown-deep); font-weight: 500; }
+.menu-section { display: block; }
+.menu-section.hidden { display: none; }
+.menu-list { margin: 0 20px 4px; background: white; border-radius: 10px; border: 1px solid var(--cream-dark); overflow: hidden; }
+.menu-item { padding: 13px 16px; border-bottom: 1px solid var(--cream-dark); }
+.menu-item:last-child { border-bottom: none; }
+.menu-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.menu-name { font-size: 14px; font-weight: 500; color: var(--text-dark); line-height: 1.4; flex: 1; }
+.menu-price { font-size: 14px; font-weight: 500; color: var(--brick); white-space: nowrap; flex-shrink: 0; }
+.menu-badges { display: flex; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+.badge { font-size: 10px; padding: 2px 7px; border-radius: 3px; }
+.badge.ice { background: #E8F4FB; color: #2A7BA8; }
+.badge.both { background: var(--cream-dark); color: var(--text-mid); }
+.menu-options { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--cream-dark); }
+.option-label { font-size: 10px; color: var(--text-light); font-weight: 300; letter-spacing: 0.5px; margin-bottom: 4px; display: block; }
+.option-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.option-tag { font-size: 10px; background: var(--cream); border: 1px solid var(--cream-dark); color: var(--text-mid); padding: 2px 8px; border-radius: 3px; font-weight: 300; }
+.menu-grid { margin: 0 20px 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.menu-grid-card { background: white; border-radius: 8px; border: 1px solid var(--cream-dark); padding: 14px; }
+.mgc-name { font-size: 13px; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 4px; line-height: 1.3; }
+.mgc-price { font-size: 13px; font-weight: 500; color: var(--brick); display: block; margin-bottom: 4px; }
+.mgc-options { font-size: 10px; color: var(--text-light); line-height: 1.5; font-weight: 300; }
+
+/* ══════════════════════════════
+   보드게임
+══════════════════════════════ */
+.search-wrap { padding: 14px 20px 6px; position: relative; }
+.search-icon { position: absolute; left: 34px; top: 50%; transform: translateY(-50%); font-size: 14px; pointer-events: none; }
+.search-box { width: 100%; padding: 10px 14px 10px 38px; border: 1.5px solid var(--cream-dark); border-radius: 8px; background: white; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: var(--text-dark); outline: none; }
+.search-box:focus { border-color: var(--brown-pale); }
+.filter-scroll { display: flex; gap: 6px; padding: 6px 20px 10px; overflow-x: auto; scrollbar-width: none; }
+.filter-scroll::-webkit-scrollbar { display: none; }
+.filter-tab { flex-shrink: 0; padding: 6px 13px; border-radius: 20px; font-size: 12px; cursor: pointer; border: 1.5px solid var(--cream-dark); background: white; color: var(--text-light); transition: all 0.15s; white-space: nowrap; }
+.filter-tab.active { background: var(--brown-deep); color: var(--cream); border-color: var(--brown-deep); font-weight: 500; }
+.result-count { padding: 2px 20px 8px; font-size: 11px; color: var(--text-light); font-weight: 300; }
+.game-list { padding: 0 20px; }
+.game-card { background: white; border: 1px solid var(--cream-dark); border-radius: 10px; margin-bottom: 10px; overflow: hidden; cursor: pointer; transition: border-color 0.15s; }
+.game-card:hover { border-color: var(--brown-pale); }
+.game-header { padding: 13px 14px; display: flex; align-items: center; gap: 10px; }
+.game-num { width: 26px; height: 26px; background: var(--cream-dark); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; color: var(--text-mid); flex-shrink: 0; }
+.game-info { flex: 1; min-width: 0; }
+.game-name { font-size: 14px; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 4px; }
+.game-meta { display: flex; align-items: center; gap: 8px; }
+.meta-people { font-size: 11px; color: var(--text-light); font-weight: 300; }
+.stars { display: flex; gap: 1px; }
+.star { font-size: 11px; }
+.game-arrow { color: var(--brown-pale); font-size: 13px; transition: transform 0.2s; flex-shrink: 0; }
+.game-card.expanded .game-arrow { transform: rotate(180deg); }
+.game-detail { display: none; border-top: 1px solid var(--cream-dark); padding: 12px 14px; background: #FFFCF8; }
+.game-card.expanded .game-detail { display: block; }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.detail-tag { font-size: 10px; padding: 3px 8px; border-radius: 4px; }
+.tag-people { background: var(--cream-dark); color: var(--text-mid); }
+.tag-solo { background: #E8F4FB; color: #2A7BA8; }
+.yt-btn { display: flex; align-items: center; gap: 7px; background: #FF0000; color: white; border: none; border-radius: 6px; padding: 9px 14px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; width: 100%; justify-content: center; transition: background 0.15s; text-decoration: none; }
+.yt-btn:hover, .yt-btn:active { background: #CC0000; }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text-light); font-size: 13px; font-weight: 300; }
+.empty-icon { font-size: 32px; margin-bottom: 10px; display: block; }
+
+/* ══════════════════════════════
+   부대시설
+══════════════════════════════ */
+.facility-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 20px 4px; }
+.facility-card { background: white; border: 1px solid var(--cream-dark); border-radius: 10px; overflow: hidden; }
+.facility-img { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; }
+.facility-img.crane    { background: linear-gradient(135deg,#FFE5E5,#FFCDD2); }
+.facility-img.janken   { background: linear-gradient(135deg,#E8F5E9,#C8E6C9); }
+.facility-img.basketball { background: linear-gradient(135deg,#FFF3E0,#FFE0B2); }
+.facility-img.billiard { background: linear-gradient(135deg,#E3F2FD,#BBDEFB); }
+.facility-img.piano-key { background: linear-gradient(135deg,#ECEFF1,#CFD8DC); }
+.facility-img.puzzle   { background: linear-gradient(135deg,#E8EAF6,#C5CAE9); }
+.facility-img.dart     { background: linear-gradient(135deg,#FCE4EC,#F8BBD0); }
+.facility-info { padding: 10px 12px 12px; }
+.facility-name { font-size: 13px; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 3px; }
+.facility-desc { font-size: 11px; color: var(--text-light); font-weight: 300; line-height: 1.5; }
+.nintendo-header { margin: 0 20px 10px; background: var(--brown-deep); border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+.nintendo-icon-wrap { width: 44px; height: 44px; background: #E4000F; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.nintendo-title { font-family: 'Noto Serif KR', serif; font-size: 15px; color: var(--cream); font-weight: 600; }
+.nintendo-sub { font-size: 11px; color: var(--brown-pale); font-weight: 300; margin-top: 2px; }
+.switch-game-list { margin: 0 20px 4px; background: white; border-radius: 10px; border: 1px solid var(--cream-dark); overflow: hidden; }
+.switch-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--cream-dark); }
+.switch-item:last-child { border-bottom: none; }
+.switch-thumb { width: 44px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.sw-mariokart{background:#FFF3E0;} .sw-sports{background:#E8F5E9;} .sw-party{background:#FCE4EC;}
+.sw-overcook{background:#FFF8E1;} .sw-mario3d{background:#E3F2FD;} .sw-wonder{background:#F3E5F5;} .sw-dance{background:#E0F7FA;}
+.switch-info { flex: 1; }
+.switch-name { font-size: 13px; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 2px; line-height: 1.3; }
+.switch-tag { font-size: 10px; color: var(--text-light); font-weight: 300; }
+.switch-players { font-size: 11px; background: var(--cream-dark); color: var(--text-mid); padding: 3px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+.manga-scroll { display: flex; gap: 8px; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; }
+.manga-scroll::-webkit-scrollbar { display: none; }
+.manga-card { flex-shrink: 0; width: 90px; }
+.manga-cover { width: 90px; height: 126px; border-radius: 6px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; position: relative; overflow: hidden; border: 1px solid var(--cream-dark); }
+.mc-kimetsu{background:linear-gradient(160deg,#1A0A00 30%,#8B1A1A 70%,#C0392B 100%);}
+.mc-jujutsu{background:linear-gradient(160deg,#0D0D1A 30%,#1A1A3E 60%,#2C2C7A 100%);}
+.mc-hero{background:linear-gradient(160deg,#0D1A3E 30%,#1A3A6B 60%,#2E75B6 100%);}
+.mc-attack{background:linear-gradient(160deg,#1A1208 30%,#4A3800 60%,#8B6914 100%);}
+.mc-onepunch{background:linear-gradient(160deg,#0A1A0A 30%,#1A3A1A 60%,#2E7D32 100%);}
+.mc-levelup{background:linear-gradient(160deg,#0D0D0D 30%,#1A1A1A 60%,#424242 100%);}
+.mc-chainsaw{background:linear-gradient(160deg,#1A0808 30%,#3E1010 60%,#7B1FA2 100%);}
+.manga-spine { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; opacity: 0.6; }
+.ms-kimetsu{background:#C0392B;} .ms-jujutsu{background:#5C6BC0;} .ms-hero{background:#1565C0;}
+.ms-attack{background:#F9A825;} .ms-onepunch{background:#388E3C;} .ms-levelup{background:#757575;} .ms-chainsaw{background:#8E24AA;}
+.manga-label { font-size: 10px; color: rgba(255,255,255,0.9); text-align: center; font-weight: 500; line-height: 1.3; position: relative; z-index: 1; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+.manga-title { font-size: 11px; color: var(--text-mid); font-weight: 400; text-align: center; margin-top: 6px; line-height: 1.3; }
+.notice-bar { margin: 6px 20px 0; background: var(--cream-dark); border-radius: 6px; padding: 10px 14px; font-size: 11px; color: var(--text-light); font-weight: 300; line-height: 1.6; border-left: 3px solid var(--brick); }
+.bottom-space { height: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ══ 홈 ══ -->
+<div id="page-home" class="page active">
+  <div class="home-header">
+    <div class="cafe-badge">BOARD GAME CAFE</div>
+    <div class="cafe-name">온나</div>
+    <div class="cafe-sub">ONNA · 따뜻한 보드게임의 공간</div>
+  </div>
+  <div class="info-strip">
+    <div class="info-chip"><span class="ic-label">평일 OPEN</span><span class="ic-value">14:00</span></div>
+    <div class="info-chip"><span class="ic-label">주말 OPEN</span><span class="ic-value">11:00</span></div>
+    <div class="info-chip"><span class="ic-label">CLOSE</span><span class="ic-value">22:00</span></div>
+  </div>
+  <div class="brick-divider"></div>
+  <div class="hero">
+    <span class="hero-icon">🎲</span>
+    <div class="hero-title">온나에 오신 걸 환영해요</div>
+    <div class="hero-desc">다양한 보드게임과 함께<br>따뜻하고 즐거운 시간을 보내세요</div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">공지사항</div><div class="sh-line"></div></div>
+  <div class="notice">
+    <span class="notice-icon">📌</span>
+    <div class="notice-text"><strong>이용 안내</strong>1인 음료·푸드 1주문 필수 · 시간 제한 없이 편하게 즐기세요!</div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">영업시간</div><div class="sh-line"></div></div>
+  <div class="hours-summary">
+    <div class="hs-row"><span class="hs-day">평일</span><span class="hs-time">14:00 – 22:00</span></div>
+    <div class="hs-row"><span class="hs-day">주말 · 공휴일</span><span class="hs-time">11:00 – 22:00</span></div>
+    <div class="hs-row"><span class="hs-day">매월 마지막 월요일</span><span class="hs-badge">정기휴무</span></div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">메뉴 바로가기</div><div class="sh-line"></div></div>
+  <div class="nav-tabs">
+    <div class="nav-card" onclick="goTo('info')"><span class="nc-icon">📋</span><span class="nc-title">이용안내</span><span class="nc-desc">요금 · 규칙 · 이용방법</span></div>
+    <div class="nav-card" onclick="goTo('menu')"><span class="nc-icon">☕</span><span class="nc-title">메뉴</span><span class="nc-desc">음료 · 스낵 · 식사</span></div>
+    <div class="nav-card" onclick="goTo('game')"><span class="nc-icon">🎲</span><span class="nc-title">보드게임</span><span class="nc-desc">게임 목록 · 방법 안내</span></div>
+    <div class="nav-card" onclick="goTo('facility')"><span class="nc-icon">🕹️</span><span class="nc-title">부대시설</span><span class="nc-desc">닌텐도 · 만화 · 기타</span></div>
+  </div>
+  <div class="bottom-space"></div>
+</div>
+
+<!-- ══ 이용안내 ══ -->
+<div id="page-info" class="page">
+  <div class="top-header">
+    <div class="back-btn" onclick="goTo('home')">‹</div>
+    <div class="header-title">이용안내</div>
+    <div class="header-sub">온나 보드게임카페</div>
+  </div>
+  <div class="brick-divider"></div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">영업시간</div><div class="sh-line"></div></div>
+  <div class="hours-card">
+    <div class="hours-row"><div class="day-badge weekday">평일</div><div class="hours-time">14:00 – 22:00</div></div>
+    <div class="hours-row highlight"><div class="day-badge weekend">주말 · 공휴일</div><div class="hours-time">11:00 – 22:00</div></div>
+    <div class="hours-row"><div class="day-badge closed">매월 마지막 월</div><div class="hours-time" style="color:var(--text-light);font-size:13px;">정기휴무</div><div class="hours-note">정기휴일</div></div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">이용요금</div><div class="sh-line"></div></div>
+  <div class="price-main">
+    <div class="price-label">기본 이용료</div>
+    <div><span class="price-amount">1,800</span><span class="price-unit">원 / 1시간</span></div>
+    <div class="price-tags">
+      <div class="price-tag accent">10분 단위 후불결제</div>
+      <div class="price-tag">1인 1주문 필수</div>
+      <div class="price-tag">시간 제한 없음</div>
+    </div>
+  </div>
+  <div class="price-sub-grid">
+    <div class="price-sub-card"><span class="psc-label">결제 방식</span><span class="psc-value">이용 후 후불<br>10분 단위 계산</span></div>
+    <div class="price-sub-card"><span class="psc-label">1인 최소 주문</span><span class="psc-value">음료 또는 푸드<br>1가지 이상</span></div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">예약안내</div><div class="sh-line"></div></div>
+  <div class="reserve-banner">
+    <div class="reserve-icon">🚶</div>
+    <div class="reserve-text">
+      <span class="rt-title">예약 없이 바로 방문하세요!</span>
+      <span class="rt-sub">별도 예약 없이 영업시간 내<br>자유롭게 방문하실 수 있어요.</span>
+    </div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">이용규칙</div><div class="sh-line"></div></div>
+  <div class="rules-card">
+    <div class="rule-item"><div class="rule-dot"></div><div class="rule-text">외부 음식 및 음료 반입 금지<span class="rule-sub">매장 내 음료·푸드 주문 후 이용해 주세요</span></div></div>
+    <div class="rule-item"><div class="rule-dot ok"></div><div class="rule-text">미성년자 이용 가능<span class="rule-sub">보호자 동반 여부 관계없이 이용 가능해요</span></div></div>
+    <div class="rule-item"><div class="rule-dot"></div><div class="rule-text">게임 부품 분실·파손 시 변상 책임<span class="rule-sub">소중한 게임을 함께 아껴주세요</span></div></div>
+    <div class="rule-item"><div class="rule-dot"></div><div class="rule-text">다른 손님을 위한 매너 음량 유지<span class="rule-sub">쾌적한 공간을 위해 협조 부탁드려요</span></div></div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">위치 · 주차</div><div class="sh-line"></div></div>
+  <div class="location-card">
+    <a class="map-placeholder" href="https://map.kakao.com/link/search/경남 하동군 하동읍 중앙로 28" target="_blank">
+      <div class="map-icon">🗺️</div>
+      <div class="map-label">지도에서 보기 (카카오맵)</div>
+    </a>
+    <div class="location-info">
+      <div class="loc-row"><div class="loc-icon">📍</div><div class="loc-text">경남 하동군 하동읍 중앙로 28<span class="loc-sub">온나 보드게임카페</span></div></div>
+      <div class="loc-row"><div class="loc-icon">🚗</div><div class="loc-text">매장 바로 앞 전용 주차 3대<span class="loc-sub">+ 매장 주변 도로변 주차 가능</span></div></div>
+    </div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">자주 묻는 질문</div><div class="sh-line"></div></div>
+  <div class="faq-list">
+    <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">시간 제한이 있나요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">시간 제한 없이 자유롭게 이용하실 수 있어요. 요금은 이용하신 시간을 10분 단위로 계산해 퇴장 시 후불로 결제하시면 됩니다.</div></div>
+    <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">혼자 와도 괜찮나요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">물론이죠! 1인 방문도 환영해요. 혼자 즐기기 좋은 솔로 게임도 다양하게 구비되어 있어요.</div></div>
+    <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">어린이도 이용할 수 있나요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">네, 미성년자도 이용 가능해요. 어린이용 게임도 따로 구비되어 있으니 가족 단위 방문도 환영합니다!</div></div>
+    <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">외부 음식을 가져와도 되나요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">외부 음식 및 음료 반입은 불가합니다. 매장 내 다양한 음료와 푸드 메뉴를 이용해 주세요.</div></div>
+    <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">예약하고 방문해야 하나요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">예약 없이 영업시간 내에 자유롭게 방문하시면 돼요!</div></div>
+    <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">주차는 가능한가요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">매장 바로 앞에 전용 주차 공간 3대가 있고, 매장 주변 도로변에도 주차가 가능해요.</div></div>
+  </div>
+  <div class="bottom-space"></div>
+</div>
+
+<!-- ══ 메뉴 ══ -->
+<div id="page-menu" class="page">
+  <div class="top-header">
+    <div class="back-btn" onclick="goTo('home')">‹</div>
+    <div class="header-title">메뉴</div>
+    <div class="header-sub">온나 보드게임카페</div>
+  </div>
+  <div class="brick-divider"></div>
+  <div class="order-notice"><span style="font-size:16px;flex-shrink:0;">☕</span><div class="on-text"><strong>1인 1주문 필수</strong> · 음료 또는 푸드 중 1가지 이상 주문해 주세요</div></div>
+  <div class="cat-scroll">
+    <div class="cat-tab active" onclick="showCat('all',this)">전체</div>
+    <div class="cat-tab" onclick="showCat('coffee',this)">커피</div>
+    <div class="cat-tab" onclick="showCat('latte',this)">라떼·스무디</div>
+    <div class="cat-tab" onclick="showCat('ade',this)">에이드·차</div>
+    <div class="cat-tab" onclick="showCat('rice',this)">밥·면</div>
+    <div class="cat-tab" onclick="showCat('tteok',this)">분식</div>
+    <div class="cat-tab" onclick="showCat('snack',this)">스낵</div>
+  </div>
+  <div class="menu-section" data-cat="coffee">
+    <div class="section-header"><div class="sh-line"></div><div class="sh-title">☕ 커피</div><div class="sh-line"></div></div>
+    <div class="menu-list">
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">아메리카노</span><span class="menu-price">2,000원</span></div><div class="menu-badges"><span class="badge both">핫 · 아이스</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">카페라떼</span><span class="menu-price">3,200원</span></div><div class="menu-badges"><span class="badge both">핫 · 아이스</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">바닐라라떼</span><span class="menu-price">3,200원</span></div><div class="menu-badges"><span class="badge both">핫 · 아이스</span></div></div>
+    </div>
+  </div>
+  <div class="menu-section" data-cat="latte">
+    <div class="section-header"><div class="sh-line"></div><div class="sh-title">🥤 라떼 · 스무디</div><div class="sh-line"></div></div>
+    <div class="menu-list">
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">딸기라떼</span><span class="menu-price">4,000원</span></div><div class="menu-badges"><span class="badge ice">아이스 전용</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">초코라떼</span><span class="menu-price">4,000원</span></div><div class="menu-badges"><span class="badge both">핫 · 아이스</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">딸기 요거트 스무디</span><span class="menu-price">4,300원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">망고 요거트 스무디</span><span class="menu-price">4,300원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">블루베리 요거트 스무디</span><span class="menu-price">4,300원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">요거트 스무디</span><span class="menu-price">4,300원</span></div></div>
+    </div>
+  </div>
+  <div class="menu-section" data-cat="ade">
+    <div class="section-header"><div class="sh-line"></div><div class="sh-title">🍋 에이드 · 차 · 주스</div><div class="sh-line"></div></div>
+    <div class="menu-list">
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">자몽에이드</span><span class="menu-price">3,500원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">레몬에이드</span><span class="menu-price">3,500원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">청포도에이드</span><span class="menu-price">3,500원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">하동매실에이드</span><span class="menu-price">3,500원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">얼박사</span><span class="menu-price">3,500원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">아이스티 복숭아</span><span class="menu-price">2,000원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">아이스티 레몬</span><span class="menu-price">2,000원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">얼그레이</span><span class="menu-price">3,000원</span></div><div class="menu-badges"><span class="badge both">핫 · 아이스</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">페퍼민트</span><span class="menu-price">3,000원</span></div><div class="menu-badges"><span class="badge both">핫 · 아이스</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">캐모마일</span><span class="menu-price">3,000원</span></div><div class="menu-badges"><span class="badge both">핫 · 아이스</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">레몬차</span><span class="menu-price">3,000원</span></div><div class="menu-badges"><span class="badge both">핫 · 아이스</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">감귤주스</span><span class="menu-price">2,000원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">망고주스</span><span class="menu-price">2,000원</span></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">캔음료</span><span class="menu-price">2,000원</span></div></div>
+    </div>
+  </div>
+  <div class="menu-section" data-cat="rice">
+    <div class="section-header"><div class="sh-line"></div><div class="sh-title">🍳 밥 · 면</div><div class="sh-line"></div></div>
+    <div class="menu-list">
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">김치볶음밥</span><span class="menu-price">5,900원</span></div><div class="menu-options"><span class="option-label">추가 옵션</span><div class="option-tags"><span class="option-tag">계란 +500</span><span class="option-tag">치즈 +500</span></div></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">묵은지삼겹볶음밥</span><span class="menu-price">5,900원</span></div><div class="menu-options"><span class="option-label">추가 옵션</span><div class="option-tags"><span class="option-tag">계란 +500</span><span class="option-tag">치즈 +500</span></div></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">진라면</span><span class="menu-price">3,000원</span></div><div class="menu-options"><span class="option-label">추가 옵션</span><div class="option-tags"><span class="option-tag">계란 +500</span><span class="option-tag">치즈 +500</span></div></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">너구리</span><span class="menu-price">3,000원</span></div><div class="menu-options"><span class="option-label">추가 옵션</span><div class="option-tags"><span class="option-tag">계란 +500</span><span class="option-tag">치즈 +500</span></div></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">불닭볶음면</span><span class="menu-price">3,000원</span></div><div class="menu-options"><span class="option-label">추가 옵션</span><div class="option-tags"><span class="option-tag">계란 +500</span><span class="option-tag">치즈 +500</span></div></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">짜계치</span><span class="menu-price">5,000원</span></div><div class="menu-options"><span class="option-label">추가 옵션</span><div class="option-tags"><span class="option-tag">계란 +500</span><span class="option-tag">치즈 +500</span></div></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">컵라면</span><span class="menu-price">2,500원</span></div></div>
+    </div>
+  </div>
+  <div class="menu-section" data-cat="tteok">
+    <div class="section-header"><div class="sh-line"></div><div class="sh-title">🌶️ 분식</div><div class="sh-line"></div></div>
+    <div class="menu-list">
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">국물떡볶이</span><span class="menu-price">5,900원</span></div><div class="menu-options"><span class="option-label">추가 옵션</span><div class="option-tags"><span class="option-tag">치즈 +1,000</span><span class="option-tag">비엔나 5개 +1,000</span></div></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">로제떡볶이</span><span class="menu-price">5,900원</span></div><div class="menu-options"><span class="option-label">추가 옵션</span><div class="option-tags"><span class="option-tag">치즈 +1,000</span><span class="option-tag">비엔나 5개 +1,000</span></div></div></div>
+      <div class="menu-item"><div class="menu-row"><span class="menu-name">소떡소떡</span><span class="menu-price">2,500원</span></div></div>
+    </div>
+  </div>
+  <div class="menu-section" data-cat="snack">
+    <div class="section-header"><div class="sh-line"></div><div class="sh-title">🍗 스낵 · 사이드</div><div class="sh-line"></div></div>
+    <div class="menu-grid">
+      <div class="menu-grid-card"><span class="mgc-name">크리스피 순살치킨</span><span class="mgc-price">7,900원</span><span class="mgc-options">후라이드 기본<br>양념·뿌링클 +500<br>3가지맛 +1,000</span></div>
+      <div class="menu-grid-card"><span class="mgc-name">감자튀김</span><span class="mgc-price">5,500원</span><span class="mgc-options">허니버터맛 +500<br>체다어니언맛 +500</span></div>
+      <div class="menu-grid-card"><span class="mgc-name">매직핫도그</span><span class="mgc-price">3,500원</span></div>
+      <div class="menu-grid-card"><span class="mgc-name">치킨팝콘</span><span class="mgc-price">2,400원</span></div>
+      <div class="menu-grid-card"><span class="mgc-name">봉지과자</span><span class="mgc-price">2,000원</span></div>
+    </div>
+  </div>
+  <div class="bottom-space"></div>
+</div>
+
+<!-- ══ 보드게임 ══ -->
+<div id="page-game" class="page">
+  <div class="top-header">
+    <div class="back-btn" onclick="goTo('home')">‹</div>
+    <div class="header-title">보드게임</div>
+    <div class="header-sub">온나 보드게임카페</div>
+  </div>
+  <div class="brick-divider"></div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-box" type="text" placeholder="게임 이름으로 검색하세요" id="searchInput" oninput="applyFilter()">
+  </div>
+  <div class="filter-scroll">
+    <div class="filter-tab active" onclick="setFilter('all',this)">전체</div>
+    <div class="filter-tab" onclick="setFilter('1',this)">1인 가능</div>
+    <div class="filter-tab" onclick="setFilter('2',this)">2인</div>
+    <div class="filter-tab" onclick="setFilter('3',this)">3인</div>
+    <div class="filter-tab" onclick="setFilter('4',this)">4인</div>
+    <div class="filter-tab" onclick="setFilter('5',this)">5인 이상</div>
+  </div>
+  <div class="result-count" id="resultCount"></div>
+  <div class="game-list" id="gameList"></div>
+  <div class="bottom-space"></div>
+</div>
+
+<!-- ══ 부대시설 ══ -->
+<div id="page-facility" class="page">
+  <div class="top-header">
+    <div class="back-btn" onclick="goTo('home')">‹</div>
+    <div class="header-title">부대시설</div>
+    <div class="header-sub">온나 보드게임카페</div>
+  </div>
+  <div class="brick-divider"></div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">게임 기기</div><div class="sh-line"></div></div>
+  <div class="facility-grid">
+    <div class="facility-card"><div class="facility-img crane"><svg width="80" height="90" viewBox="0 0 80 90"><rect x="20" y="4" width="40" height="50" rx="6" fill="#EF9A9A" stroke="#E57373" stroke-width="1.5"/><rect x="24" y="8" width="32" height="38" rx="4" fill="#FFCDD2"/><circle cx="36" cy="26" r="8" fill="#FF8A65"/><circle cx="36" cy="20" r="6" fill="#FF8A65"/><circle cx="33" cy="18" r="2" fill="white"/><circle cx="39" cy="18" r="2" fill="white"/><circle cx="33" cy="18" r="1" fill="#333"/><circle cx="39" cy="18" r="1" fill="#333"/><circle cx="50" cy="28" r="7" fill="#81C784"/><circle cx="50" cy="22" r="5" fill="#81C784"/><rect x="30" y="54" width="20" height="6" rx="2" fill="#BDBDBD"/><rect x="38" y="8" width="4" height="14" fill="#757575"/><rect x="10" y="60" width="60" height="6" rx="2" fill="#E57373"/><rect x="10" y="66" width="60" height="20" rx="4" fill="#FFCDD2"/></svg></div><div class="facility-info"><span class="facility-name">인형뽑기</span><span class="facility-desc">귀여운 인형을 직접 뽑아가세요!</span></div></div>
+    <div class="facility-card"><div class="facility-img janken"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="30" cy="50" r="22" fill="#A5D6A7" stroke="#81C784" stroke-width="1.5"/><rect x="18" y="42" width="24" height="16" rx="8" fill="#66BB6A"/><rect x="18" y="38" width="6" height="10" rx="3" fill="#66BB6A"/><rect x="25" y="36" width="6" height="12" rx="3" fill="#66BB6A"/><rect x="32" y="38" width="6" height="10" rx="3" fill="#66BB6A"/><circle cx="60" cy="50" r="22" fill="#FFCC80" stroke="#FFA726" stroke-width="1.5"/><rect x="52" y="46" width="6" height="14" rx="3" fill="#FFA726" transform="rotate(-15 55 53)"/><rect x="60" y="44" width="6" height="14" rx="3" fill="#FFA726" transform="rotate(15 63 51)"/><circle cx="57" cy="44" r="4" fill="#FFB74D"/><text x="45" y="22" text-anchor="middle" font-size="14" fill="#388E3C" font-weight="700">VS</text></svg></div><div class="facility-info"><span class="facility-name">짱깸뽀 게임</span><span class="facility-desc">가위바위보로 승부를 겨뤄요!</span></div></div>
+    <div class="facility-card"><div class="facility-img basketball"><svg width="90" height="100" viewBox="0 0 90 100"><rect x="40" y="5" width="4" height="35" fill="#9E9E9E"/><rect x="25" y="5" width="30" height="4" rx="2" fill="#9E9E9E"/><rect x="25" y="9" width="30" height="18" rx="2" fill="none" stroke="#BDBDBD" stroke-width="1.5"/><ellipse cx="40" cy="30" rx="14" ry="4" fill="none" stroke="#E65100" stroke-width="2.5"/><line x1="30" y1="30" x2="33" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="35" y1="30" x2="36" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="40" y1="30" x2="40" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="45" y1="30" x2="44" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="50" y1="30" x2="47" y2="44" stroke="#BDBDBD" stroke-width="1"/><circle cx="40" cy="72" r="18" fill="#E65100"/><path d="M40 54 Q50 64 40 90" fill="none" stroke="#3E2723" stroke-width="1.5"/><path d="M40 54 Q30 64 40 90" fill="none" stroke="#3E2723" stroke-width="1.5"/><path d="M22 72 Q32 62 58 72" fill="none" stroke="#3E2723" stroke-width="1.5"/></svg></div><div class="facility-info"><span class="facility-name">농구 게임</span><span class="facility-desc">제한 시간 안에 슛을 많이!</span></div></div>
+    <div class="facility-card"><div class="facility-img billiard"><svg width="90" height="90" viewBox="0 0 90 90"><rect x="8" y="20" width="74" height="50" rx="6" fill="#1B5E20" stroke="#0D3B0D" stroke-width="2"/><rect x="14" y="26" width="62" height="38" rx="3" fill="#2E7D32"/><rect x="8" y="20" width="74" height="7" rx="3" fill="#4E342E"/><rect x="8" y="63" width="74" height="7" rx="3" fill="#4E342E"/><circle cx="16" cy="27" r="4" fill="#0D0D0D"/><circle cx="74" cy="27" r="4" fill="#0D0D0D"/><circle cx="16" cy="63" r="4" fill="#0D0D0D"/><circle cx="74" cy="63" r="4" fill="#0D0D0D"/><circle cx="45" cy="27" r="3" fill="#0D0D0D"/><circle cx="45" cy="63" r="3" fill="#0D0D0D"/><circle cx="45" cy="45" r="7" fill="white" stroke="#ddd" stroke-width="0.5"/><circle cx="35" cy="38" r="6" fill="#F44336"/><circle cx="55" cy="38" r="6" fill="#2196F3"/><circle cx="35" cy="52" r="6" fill="#FF9800"/><circle cx="55" cy="52" r="6" fill="#9C27B0"/><line x1="70" y1="15" x2="30" y2="55" stroke="#8D6E63" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="facility-info"><span class="facility-name">포켓볼</span><span class="facility-desc">당구대에서 즐기는 포켓볼!</span></div></div>
+    <div class="facility-card"><div class="facility-img piano-key"><svg width="100" height="70" viewBox="0 0 100 70"><rect x="4" y="10" width="92" height="52" rx="5" fill="#2A1A0E"/><rect x="8" y="14" width="84" height="44" rx="3" fill="#1A0A00"/><rect x="10" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="22" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="34" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="46" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="58" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="70" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="82" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="17" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="29" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="53" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="65" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="77" y="16" width="8" height="22" rx="2" fill="#1A0A00"/></svg></div><div class="facility-info"><span class="facility-name">피아노</span><span class="facility-desc">감성 충전! 직접 연주해보세요</span></div></div>
+    <div class="facility-card"><div class="facility-img puzzle"><svg width="90" height="90" viewBox="0 0 90 90"><path d="M15 15 L38 15 Q38 22 45 22 Q52 22 52 15 L75 15 L75 38 Q68 38 68 45 Q68 52 75 52 L75 75 L52 75 Q52 68 45 68 Q38 68 38 75 L15 75 L15 52 Q22 52 22 45 Q22 38 15 38 Z" fill="#9FA8DA" stroke="#7986CB" stroke-width="1.5"/><g transform="translate(60 8) rotate(-20)"><path d="M0 0 L14 0 Q14 5 18 5 Q22 5 22 0 L22 14 L14 14 L14 22 L0 22 Z" fill="#3F51B5" stroke="#303F9F" stroke-width="1"/></g></svg></div><div class="facility-info"><span class="facility-name">직소퍼즐</span><span class="facility-desc">천천히 맞추는 힐링 퍼즐!</span></div></div>
+    <div class="facility-card"><div class="facility-img dart"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="36" fill="#212121"/><circle cx="45" cy="45" r="32" fill="#F44336"/><circle cx="45" cy="45" r="26" fill="#212121"/><circle cx="45" cy="45" r="20" fill="#F44336"/><circle cx="45" cy="45" r="14" fill="#212121"/><circle cx="45" cy="45" r="9" fill="#4CAF50"/><circle cx="45" cy="45" r="5" fill="#F44336"/><circle cx="45" cy="45" r="2" fill="#212121"/><line x1="45" y1="9" x2="45" y2="81" stroke="#212121" stroke-width="0.8" opacity="0.5"/><line x1="9" y1="45" x2="81" y2="45" stroke="#212121" stroke-width="0.8" opacity="0.5"/><line x1="72" y1="18" x2="49" y2="41" stroke="#9E9E9E" stroke-width="2" stroke-linecap="round"/><polygon points="49,41 45,45 52,43" fill="#CFD8DC"/></svg></div><div class="facility-info"><span class="facility-name">다트머신</span><span class="facility-desc">과녁을 향해 정확하게!</span></div></div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">닌텐도 스위치</div><div class="sh-line"></div></div>
+  <div class="nintendo-header"><div class="nintendo-icon-wrap">🎮</div><div><div class="nintendo-title">Nintendo Switch</div><div class="nintendo-sub">7가지 타이틀 · 함께 즐겨요!</div></div></div>
+  <div class="switch-game-list">
+    <div class="switch-item"><div class="switch-thumb sw-mariokart">🏎️</div><div class="switch-info"><span class="switch-name">마리오 카트 익스트림</span><span class="switch-tag">레이싱 · 다인 플레이</span></div><span class="switch-players">최대 4인</span></div>
+    <div class="switch-item"><div class="switch-thumb sw-sports">🎾</div><div class="switch-info"><span class="switch-name">닌텐도 스위치 스포츠</span><span class="switch-tag">스포츠 · 체감형</span></div><span class="switch-players">최대 4인</span></div>
+    <div class="switch-item"><div class="switch-thumb sw-party">🎉</div><div class="switch-info"><span class="switch-name">슈퍼마리오 파티 잼버리</span><span class="switch-tag">파티 · 보드게임형</span></div><span class="switch-players">최대 4인</span></div>
+    <div class="switch-item"><div class="switch-thumb sw-overcook">🍳</div><div class="switch-info"><span class="switch-name">오버쿡</span><span class="switch-tag">협력 · 요리 시뮬레이션</span></div><span class="switch-players">최대 4인</span></div>
+    <div class="switch-item"><div class="switch-thumb sw-mario3d">🌟</div><div class="switch-info"><span class="switch-name">슈퍼마리오 3D월드 퓨리월드</span><span class="switch-tag">액션 · 협력</span></div><span class="switch-players">최대 4인</span></div>
+    <div class="switch-item"><div class="switch-thumb sw-wonder">🌸</div><div class="switch-info"><span class="switch-name">슈퍼마리오브라더스 원더</span><span class="switch-tag">액션 · 협력</span></div><span class="switch-players">최대 4인</span></div>
+    <div class="switch-item"><div class="switch-thumb sw-dance">💃</div><div class="switch-info"><span class="switch-name">저스트댄스</span><span class="switch-tag">댄스 · 체감형</span></div><span class="switch-players">최대 4인</span></div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">만화책</div><div class="sh-line"></div></div>
+  <div class="manga-scroll">
+    <div class="manga-card"><div class="manga-cover mc-kimetsu"><div class="manga-spine ms-kimetsu"></div><span class="manga-label">鬼滅<br>の刃</span></div><div class="manga-title">귀멸의 칼날</div></div>
+    <div class="manga-card"><div class="manga-cover mc-jujutsu"><div class="manga-spine ms-jujutsu"></div><span class="manga-label">呪術<br>廻戦</span></div><div class="manga-title">주술회전</div></div>
+    <div class="manga-card"><div class="manga-cover mc-hero"><div class="manga-spine ms-hero"></div><span class="manga-label">僕の<br>ヒーロー</span></div><div class="manga-title">나의 히어로 아카데미아</div></div>
+    <div class="manga-card"><div class="manga-cover mc-attack"><div class="manga-spine ms-attack"></div><span class="manga-label">進撃の<br>巨人</span></div><div class="manga-title">진격의 거인</div></div>
+    <div class="manga-card"><div class="manga-cover mc-onepunch"><div class="manga-spine ms-onepunch"></div><span class="manga-label">ONE<br>PUNCH</span></div><div class="manga-title">원펀맨</div></div>
+    <div class="manga-card"><div class="manga-cover mc-levelup"><div class="manga-spine ms-levelup"></div><span class="manga-label">나혼자<br>레벨업</span></div><div class="manga-title">나혼자만 레벨업</div></div>
+    <div class="manga-card"><div class="manga-cover mc-chainsaw"><div class="manga-spine ms-chainsaw"></div><span class="manga-label">Chainsaw<br>Man</span></div><div class="manga-title">체인소맨</div></div>
+  </div>
+  <div class="notice-bar">📸 사진 준비 중이에요 · 실제 사진으로 교체하면 더 생생하게 보여드릴게요!</div>
+  <div class="bottom-space"></div>
+</div>
+
+<!-- ══ 하단 탭바 ══ -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="bn-item active" id="bn-home" onclick="goTo('home')"><span class="bn-icon">🏠</span><span class="bn-label">홈</span></div>
+  <div class="bn-item" id="bn-info" onclick="goTo('info')"><span class="bn-icon">📋</span><span class="bn-label">이용안내</span></div>
+  <div class="bn-item" id="bn-menu" onclick="goTo('menu')"><span class="bn-icon">☕</span><span class="bn-label">메뉴</span></div>
+  <div class="bn-item" id="bn-game" onclick="goTo('game')"><span class="bn-icon">🎲</span><span class="bn-label">게임</span></div>
+  <div class="bn-item" id="bn-facility" onclick="goTo('facility')"><span class="bn-icon">🕹️</span><span class="bn-label">기타</span></div>
+</nav>
+
+<script>
+// ── 페이지 이동 ──
+function goTo(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.bn-item').forEach(b => b.classList.remove('active'));
+  const bn = document.getElementById('bn-' + id);
+  if (bn) bn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ── 메뉴 카테고리 ──
+function showCat(cat, el) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.menu-section').forEach(s => {
+    s.classList.toggle('hidden', cat !== 'all' && s.dataset.cat !== cat);
+  });
+}
+
+// ── 보드게임 데이터 ──
+const GAMES = [
+  {name:"개구리 사탕 먹기",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/_N28NESz8Ck"},
+  {name:"금지 어 게임",diff:1,people:"4~10인",min:4,max:10,yt:"https://youtu.be/kSeQl0HAvfA"},
+  {name:"갈팡질팡",diff:1,people:"2~6인",min:2,max:6,yt:"https://youtu.be/hUjpeY5Kifs"},
+  {name:"거짓말 탐지기",diff:1,people:"2~8인",min:2,max:8,yt:"https://youtu.be/WQVuE4I9mvk"},
+  {name:"꼬치의 달인",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/NNfhh3CekPc"},
+  {name:"꼬치의 달인(그랜드 마스터)",diff:2,people:"5~6인",min:5,max:6,yt:"https://youtu.be/TGC2KFZbrNQ"},
+  {name:"가짜 예술가 뉴욕에 가다",diff:1,people:"5~10인",min:5,max:10,yt:"https://youtu.be/qsQYWi6ox6o"},
+  {name:"구십구",diff:1,people:"2~8인",min:2,max:8,yt:"https://youtu.be/gTxbgDD3FaQ"},
+  {name:"노터치 크라켄 디럭스",diff:2,people:"4~8인",min:4,max:8,yt:"https://youtu.be/QfEtvTp7A54"},
+  {name:"너도 나도 파티",diff:1,people:"3~12인",min:3,max:12,yt:"https://youtu.be/irkbHkxAG5M"},
+  {name:"노땡스",diff:1,people:"3~7인",min:3,max:7,yt:"https://youtu.be/aGfk4Y8uWy0"},
+  {name:"달무티",diff:2,people:"4~8인",min:4,max:8,yt:"https://youtu.be/sO-vxnoL31A"},
+  {name:"더 마인드 익스트림",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/qkQW7NVsCxQ"},
+  {name:"독수리 눈치싸움",diff:1,people:"2~5인",min:2,max:5,yt:"https://youtu.be/XmUclwC-2NE"},
+  {name:"도블",diff:1,people:"2~8인",min:2,max:8,yt:"https://youtu.be/QIoVUkHLBsU"},
+  {name:"드래곤우드",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/B17IbacL8T0"},
+  {name:"다빈치코드",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/ElNpDx2oKpQ"},
+  {name:"뒤죽박죽 서커스",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/NskorRxUsaE"},
+  {name:"디셉션",diff:3,people:"4~12인",min:4,max:12,yt:"https://youtu.be/PXgd2h2cabg"},
+  {name:"딕싯",diff:1,people:"3~6인",min:3,max:6,yt:"https://youtu.be/SWvzmI2jts8"},
+  {name:"드롭잇",diff:1,people:"1~4인",min:1,max:4,yt:"https://youtu.be/7bV19dvFjVw"},
+  {name:"루팡루이",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/rfH9_OFO3Ec"},
+  {name:"루팡루이 더블어택",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/QazIJVKIx_c"},
+  {name:"러브레터",diff:2,people:"2~6인",min:2,max:6,yt:"https://youtu.be/9GrtJzlQRHA"},
+  {name:"라온",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/LtuQmcs2xFs"},
+  {name:"라스베가스",diff:3,people:"2~5인",min:2,max:5,yt:"https://youtu.be/-liJpKyFOso"},
+  {name:"렉시오",diff:3,people:"3~5인",min:3,max:5,yt:"https://youtu.be/hBKYq_bKtcM"},
+  {name:"로스트시티",diff:2,people:"2인 전용",min:2,max:2,yt:"https://youtu.be/R3BpvBx45GE"},
+  {name:"라비린스",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/Tje7HrXIezg"},
+  {name:"라쿠카라차",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/81cNApmKX7Y"},
+  {name:"루미큐브",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/uHuYRzgzbL8"},
+  {name:"루미큐브 한글워드",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/jEYgpLKpU2M"},
+  {name:"마법의 미로",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/JYbcRPLUtj0"},
+  {name:"마헤",diff:1,people:"2~7인",min:2,max:7,yt:"https://youtu.be/x2iVRehGzHM"},
+  {name:"모자가 아니잖아",diff:1,people:"3~8인",min:3,max:8,yt:"https://youtu.be/c0CqrBEy2o8"},
+  {name:"모두의 마블",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/zrtV5EpnlZk"},
+  {name:"머핀타임",diff:2,people:"2~8인",min:2,max:8,yt:"https://youtu.be/zphwTeKd5Tk"},
+  {name:"보난자",diff:2,people:"3~5인",min:3,max:5,yt:"https://youtu.be/OwgKvBQ7bqs"},
+  {name:"바퀴벌레 포커",diff:1,people:"2~6인",min:2,max:6,yt:"https://youtu.be/zTiUHEsK8Vk"},
+  {name:"바보타임 선물대잔치",diff:1,people:"3~8인",min:3,max:8,yt:"https://youtu.be/XmOlEy1Uo2I"},
+  {name:"블리츠",diff:1,people:"3~6인",min:3,max:6,yt:"https://youtu.be/pAV43PHOCr8"},
+  {name:"뱅",diff:3,people:"4~7인",min:4,max:7,yt:"https://youtu.be/DcI7tsUoCnM"},
+  {name:"봄버스타즈",diff:1,people:"2~5인",min:2,max:5,yt:"https://youtu.be/CsQ9ZBZfnmY"},
+  {name:"블로커스",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/zyIheucL1u8"},
+  {name:"부루마블",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/lnFnWRAfWUY"},
+  {name:"사운드 퀴즈쇼",diff:1,people:"2~5인",min:2,max:5,yt:"https://youtu.be/rrZiRw8zjCs"},
+  {name:"숲속의 음악대",diff:1,people:"3~6인",min:3,max:6,yt:"https://youtu.be/k6Btf-Sz7A0"},
+  {name:"스위스 사는 스미스씨",diff:1,people:"2~6인",min:2,max:6,yt:"https://youtu.be/c9axsGCliEs"},
+  {name:"사보타지",diff:2,people:"3~10인",min:3,max:10,yt:"https://youtu.be/xUHt9V-iHnI"},
+  {name:"스컬",diff:3,people:"3~6인",min:3,max:6,yt:"https://youtu.be/hG7cBoaO0iU"},
+  {name:"스크리블 타임",diff:1,people:"3~6인",min:3,max:6,yt:"https://youtu.be/WE9BgdQ4fb8"},
+  {name:"선물입니다",diff:1,people:"2~6인",min:2,max:6,yt:"https://youtu.be/CDMncgd1y1c"},
+  {name:"스페이스크루",diff:3,people:"2~5인",min:2,max:5,yt:"https://youtu.be/V8BDvlAj_GY"},
+  {name:"스파이폴",diff:2,people:"3~8인",min:3,max:8,yt:"https://youtu.be/0cP4wgtuQas"},
+  {name:"스틱스택",diff:1,people:"2~10인",min:2,max:10,yt:"https://youtu.be/iOBj8vo4n-E"},
+  {name:"상어 아일랜드",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/x5EXsfYFzDI"},
+  {name:"셜록13",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/agY_FDmoPko"},
+  {name:"스코틀랜드 야드",diff:4,people:"2~6인",min:2,max:6,yt:"https://youtu.be/d_EtiU9g7kk"},
+  {name:"스택버거",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/V0WG88AZ6_o"},
+  {name:"스트라이크",diff:1,people:"2~5인",min:2,max:5,yt:"https://youtu.be/k69EfIlSxJc"},
+  {name:"스플렌더",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/3Y-VZ3pCSlw"},
+  {name:"스플렌더 대결",diff:2,people:"2인 전용",min:2,max:2,yt:"https://youtu.be/6cRt6ngky0g"},
+  {name:"슬리핑퀸즈",diff:1,people:"2~5인",min:2,max:5,yt:"https://youtu.be/5LkiF8vcItg"},
+  {name:"시퀸스",diff:2,people:"2~12인",min:2,max:12,yt:"https://youtu.be/iqMqmPBhoF4"},
+  {name:"5초준다",diff:1,people:"3~6인",min:3,max:6,yt:"https://youtu.be/ijXDHcSgn2g"},
+  {name:"아발론",diff:4,people:"5~10인",min:5,max:10,yt:"https://youtu.be/C2feZBsDHlY"},
+  {name:"아임 더 보스",diff:2,people:"3~6인",min:3,max:6,yt:"https://youtu.be/N8VPGsOb-7Y"},
+  {name:"언락",diff:3,people:"1~6인",min:1,max:6,yt:"https://youtu.be/BuxVtAITyMU"},
+  {name:"언락8",diff:3,people:"1~6인",min:1,max:6,yt:"https://youtu.be/BuxVtAITyMU"},
+  {name:"요트다이스",diff:2,people:"1~6인",min:1,max:6,yt:"https://youtu.be/yXno1hggmbw"},
+  {name:"우노",diff:1,people:"2~10인",min:2,max:10,yt:"https://youtu.be/jdtFSO2EiA4"},
+  {name:"우당탕탕 레스토랑",diff:1,people:"2~5인",min:2,max:5,yt:"https://youtu.be/4SJ2JCibsSs"},
+  {name:"우봉고",diff:2,people:"1~4인",min:1,max:4,yt:"https://youtu.be/40bfM1oaBTI"},
+  {name:"워드캡처 티키타카",diff:1,people:"3~6인",min:3,max:6,yt:"https://youtu.be/hbI_wE7cVeI"},
+  {name:"원카드",diff:1,people:"2~10인",min:2,max:10,yt:"https://youtu.be/wXFLmG9AnEI"},
+  {name:"위험 개주의 (불독)",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/Ky2BijxfsNc"},
+  {name:"윙스팬",diff:4,people:"1~5인",min:1,max:5,yt:"https://youtu.be/l8ccqJnbbRw"},
+  {name:"의자쌓기",diff:1,people:"1~4인",min:1,max:4,yt:"https://youtube.com/shorts/BnfRGrQAaYo"},
+  {name:"이매진 패밀리",diff:1,people:"3~8인",min:3,max:8,yt:"https://youtu.be/HvzdNNUlbBs"},
+  {name:"익스플로딩 키튼",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/j0W0qH_ZCxs"},
+  {name:"인생게임",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/XG9_YrRTFfk"},
+  {name:"젝스님트",diff:1,people:"2~10인",min:2,max:10,yt:"https://youtu.be/6Ju2-NCh7SE"},
+  {name:"젠가",diff:1,people:"2~8인",min:2,max:8,yt:"https://youtu.be/edcRXk6thPw"},
+  {name:"젬블로",diff:2,people:"1~6인",min:1,max:6,yt:"https://youtu.be/2AN2z46v3kQ"},
+  {name:"챠오챠오",diff:1,people:"2~5인",min:2,max:5,yt:"https://youtu.be/ZHoLj040vtg"},
+  {name:"체스앤체커",diff:2,people:"2인 전용",min:2,max:2,yt:"https://youtu.be/YPKGM0laIOA"},
+  {name:"초밥왕 (스시고)",diff:1,people:"2~5인",min:2,max:5,yt:"https://youtu.be/wSouZN43FXI"},
+  {name:"치킨차차",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/eeoy4H_9qK4"},
+  {name:"크라임 호텔",diff:2,people:"3~4인",min:3,max:4,yt:"https://youtu.be/li2tiQmk4ss"},
+  {name:"카르카손",diff:2,people:"2~5인",min:2,max:5,yt:"https://youtu.be/mVK7YZLPvx4"},
+  {name:"카멜업",diff:2,people:"3~8인",min:3,max:8,yt:"https://youtu.be/x7rk20XgIEE"},
+  {name:"카탄",diff:3,people:"3~4인",min:3,max:4,yt:"https://youtu.be/37V2ajpMEic"},
+  {name:"캔트스탑",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/DnAfchV-dYo"},
+  {name:"캣츠런",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/VxqDCERGuU4"},
+  {name:"커피 러시",diff:2,people:"2~4인",min:2,max:4,yt:"https://youtu.be/-JEilYM0yxA"},
+  {name:"쿠 (Coup)",diff:2,people:"2~6인",min:2,max:6,yt:"https://youtu.be/7j7zkNsPiPQ"},
+  {name:"쿼리도",diff:2,people:"2~5인",min:2,max:5,yt:"https://youtu.be/yO-uzwN6oaI"},
+  {name:"큐윅스",diff:1,people:"2~5인",min:2,max:5,yt:"https://youtu.be/BDD5oG_5UsE"},
+  {name:"클루",diff:2,people:"2~6인",min:2,max:6,yt:"https://youtu.be/7Ium0jpht0g"},
+  {name:"타르기",diff:3,people:"2인 전용",min:2,max:2,yt:"https://youtu.be/D5hbfzP0B5M"},
+  {name:"타코 캣 고트 치즈 피자",diff:1,people:"2~8인",min:2,max:8,yt:"https://youtu.be/6jDee95fqhY"},
+  {name:"탑텐TV",diff:1,people:"4~9인",min:4,max:9,yt:"https://youtu.be/gxb_V8cGCvQ"},
+  {name:"텀블링 다이스",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/bGkojqimCSI"},
+  {name:"텀블링 몽키",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/hUDXtLnE_Ts"},
+  {name:"테라포밍 마스",diff:5,people:"1~5인",min:1,max:5,yt:"https://youtu.be/a52Pq1-JCiw"},
+  {name:"텔레스테이션",diff:1,people:"4~8인",min:4,max:8,yt:"https://youtu.be/Puc_1XyP-30"},
+  {name:"티츄",diff:4,people:"4인 전용",min:4,max:4,yt:"https://youtu.be/6VM5UEtkVrk"},
+  {name:"티켓투라이드",diff:2,people:"2~5인",min:2,max:5,yt:"https://youtu.be/_bDJg7wQ3Fg"},
+  {name:"파라오코드",diff:1,people:"2~5인",min:2,max:5,yt:"https://youtu.be/bLLzCYLcPtk"},
+  {name:"파일업 러시",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/a86ym3d4L7I"},
+  {name:"패치워크",diff:2,people:"2인 전용",min:2,max:2,yt:"https://youtu.be/PJ0BydwalAY"},
+  {name:"펭귄 얼음깨기",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/dX0x8NFRnMk"},
+  {name:"포세일",diff:2,people:"3~6인",min:3,max:6,yt:"https://youtu.be/sz90tqZNEko"},
+  {name:"폭탄돌리기",diff:1,people:"2~12인",min:2,max:12,yt:"https://youtu.be/IPyKs8DLFfI"},
+  {name:"푸에르토리코 1897",diff:5,people:"2~5인",min:2,max:5,yt:"https://youtu.be/s8vcsn-lwTQ"},
+  {name:"한밤의 늑대인간",diff:2,people:"3~10인",min:3,max:10,yt:"https://youtu.be/KpTbyI6KOVc"},
+  {name:"한밤의 수수께끼",diff:2,people:"4~10인",min:4,max:10,yt:"https://youtu.be/L9G7uGIYRtw"},
+  {name:"할리갈리",diff:1,people:"2~6인",min:2,max:6,yt:"https://youtu.be/Ge0EiEiKOmQ"},
+  {name:"할리갈리 컵스",diff:1,people:"2~4인",min:2,max:4,yt:"https://youtu.be/Eab8HAYjct4"},
+  {name:"핸즈업",diff:1,people:"2~8인",min:2,max:8,yt:"https://youtu.be/rX16bsWNf30"},
+  {name:"햄버거 타이쿤",diff:1,people:"2인 전용",min:2,max:2,yt:"https://youtu.be/mFfGTkvwF4c"},
+  {name:"화이트채플",diff:4,people:"2~6인",min:2,max:6,yt:"https://youtu.be/OOpoNMt2xMI"},
+];
+
+let currentPeople = 'all';
+
+function setFilter(val, el) {
+  currentPeople = val;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  applyFilter();
+}
+
+function applyFilter() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const filtered = GAMES.filter(g => {
+    const matchSearch = g.name.toLowerCase().includes(q);
+    let matchPeople = true;
+    if (currentPeople === '1') matchPeople = g.min === 1;
+    else if (currentPeople === '2') matchPeople = g.min <= 2 && g.max >= 2;
+    else if (currentPeople === '3') matchPeople = g.min <= 3 && g.max >= 3;
+    else if (currentPeople === '4') matchPeople = g.min <= 4 && g.max >= 4;
+    else if (currentPeople === '5') matchPeople = g.max >= 5;
+    return matchSearch && matchPeople;
+  });
+  renderGames(filtered);
+  document.getElementById('resultCount').textContent =
+    currentPeople === 'all' && !q ? `전체 ${GAMES.length}개 게임` : `${filtered.length}개 게임`;
+}
+
+function renderGames(list) {
+  const el = document.getElementById('gameList');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state"><span class="empty-icon">🎲</span>검색 결과가 없어요</div>';
+    return;
+  }
+  el.innerHTML = list.map((g, i) => {
+    const stars = [1,2,3,4,5].map(s =>
+      `<span class="star" style="color:${s<=g.diff?'var(--star-on)':'var(--star-off)'}">★</span>`
+    ).join('');
+    const isSolo = g.min === 1;
+    return `<div class="game-card" id="gc${i}" onclick="toggleCard(${i})">
+      <div class="game-header">
+        <div class="game-num">${i+1}</div>
+        <div class="game-info">
+          <span class="game-name">${g.name}</span>
+          <div class="game-meta">
+            <span class="meta-people">👥 ${g.people}</span>
+            <div class="stars">${stars}</div>
+          </div>
+        </div>
+        <span class="game-arrow">▼</span>
+      </div>
+      <div class="game-detail">
+        <div class="detail-tags">
+          <span class="detail-tag tag-people">👥 ${g.people}</span>
+          ${isSolo ? '<span class="detail-tag tag-solo">1인 가능</span>' : ''}
+        </div>
+        <a class="yt-btn" href="${g.yt}" target="_blank" onclick="event.stopPropagation()">▶ 유튜브로 게임 방법 보기</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCard(i) {
+  document.getElementById('gc'+i).classList.toggle('expanded');
+}
+
+applyFilter();
+</script>
+</body>
+</html>
