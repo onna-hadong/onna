@@ -21,7 +21,7 @@
   --diff-color: #5C3D1E;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; }
+html { height: 100%; }
 body {
   font-family: 'Noto Sans KR', sans-serif;
   background: var(--cream);
@@ -29,7 +29,6 @@ body {
   max-width: 420px;
   margin: 0 auto;
   min-height: 100vh;
-  overflow-x: hidden;
   position: relative;
 }
 
@@ -312,7 +311,10 @@ body {
 .manga-label { font-size: 10px; color: rgba(255,255,255,0.9); text-align: center; font-weight: 500; line-height: 1.3; position: relative; z-index: 1; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
 .manga-title { font-size: 11px; color: var(--text-mid); font-weight: 400; text-align: center; margin-top: 6px; line-height: 1.3; }
 .notice-bar { margin: 6px 20px 0; background: var(--cream-dark); border-radius: 6px; padding: 10px 14px; font-size: 11px; color: var(--text-light); font-weight: 300; line-height: 1.6; border-left: 3px solid var(--brick); }
-.bottom-space { height: 16px; }
+@keyframes floatBtn {
+  0%, 100% { transform: translateY(0px); box-shadow: 0 6px 20px rgba(184,92,56,0.45); }
+  50% { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(184,92,56,0.35); }
+}
 </style>
 </head>
 <body>
@@ -320,25 +322,10 @@ body {
 <!-- ══ 홈 ══ -->
 <div id="page-home" class="page active">
   <div class="home-header">
+    <img src="data:image/png;base64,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" alt="온나 로고" style="width:90px;height:90px;object-fit:contain;display:block;margin:0 auto 10px;">
     <div class="cafe-badge">BOARD GAME CAFE</div>
     <div class="cafe-name">온나</div>
     <div class="cafe-sub">ONNA · 따뜻한 보드게임의 공간</div>
-  </div>
-  <div class="info-strip">
-    <div class="info-chip"><span class="ic-label">평일 OPEN</span><span class="ic-value">14:00</span></div>
-    <div class="info-chip"><span class="ic-label">주말 OPEN</span><span class="ic-value">11:00</span></div>
-    <div class="info-chip"><span class="ic-label">CLOSE</span><span class="ic-value">22:00</span></div>
-  </div>
-  <div class="brick-divider"></div>
-  <div class="hero">
-    <span class="hero-icon">🎲</span>
-    <div class="hero-title">온나에 오신 걸 환영해요</div>
-    <div class="hero-desc">다양한 보드게임과 함께<br>따뜻하고 즐거운 시간을 보내세요</div>
-  </div>
-  <div class="section-header"><div class="sh-line"></div><div class="sh-title">공지사항</div><div class="sh-line"></div></div>
-  <div class="notice">
-    <span class="notice-icon">📌</span>
-    <div class="notice-text"><strong>이용 안내</strong>1인 음료·푸드 1주문 필수 · 시간 제한 없이 편하게 즐기세요!</div>
   </div>
   <div class="section-header"><div class="sh-line"></div><div class="sh-title">영업시간</div><div class="sh-line"></div></div>
   <div class="hours-summary">
@@ -349,14 +336,6 @@ body {
   <div class="section-header"><div class="sh-line"></div><div class="sh-title">이용요금</div><div class="sh-line"></div></div>
   <div style="margin:0 20px 6px;background:var(--brown-deep);border-radius:10px;overflow:hidden;">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);">
-      <div style="background:var(--brown-deep);padding:16px 18px;">
-        <div style="font-size:10px;color:var(--brown-pale);letter-spacing:1.5px;font-weight:300;margin-bottom:6px;">성인</div>
-        <div style="display:flex;align-items:baseline;gap:3px;">
-          <span style="font-family:'Noto Serif KR',serif;font-size:26px;color:var(--cream);font-weight:700;">400</span>
-          <span style="font-size:11px;color:var(--brown-pale);font-weight:300;">원/10분</span>
-        </div>
-        <div style="font-size:10px;color:var(--brown-pale);margin-top:4px;font-weight:300;">시간당 2,400원</div>
-      </div>
       <div style="background:var(--brown-mid);padding:16px 18px;">
         <div style="font-size:10px;color:var(--brown-pale);letter-spacing:1.5px;font-weight:300;margin-bottom:6px;">청소년</div>
         <div style="display:flex;align-items:baseline;gap:3px;">
@@ -365,11 +344,42 @@ body {
         </div>
         <div style="font-size:10px;color:var(--brown-pale);margin-top:4px;font-weight:300;">시간당 1,800원</div>
       </div>
+      <div style="background:var(--brown-deep);padding:16px 18px;">
+        <div style="font-size:10px;color:var(--brown-pale);letter-spacing:1.5px;font-weight:300;margin-bottom:6px;">성인</div>
+        <div style="display:flex;align-items:baseline;gap:3px;">
+          <span style="font-family:'Noto Serif KR',serif;font-size:26px;color:var(--cream);font-weight:700;">400</span>
+          <span style="font-size:11px;color:var(--brown-pale);font-weight:300;">원/10분</span>
+        </div>
+        <div style="font-size:10px;color:var(--brown-pale);margin-top:4px;font-weight:300;">시간당 2,400원</div>
+      </div>
     </div>
     <div style="padding:10px 18px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.07);">
       <span style="font-size:10px;background:var(--brick);color:var(--cream);padding:3px 9px;border-radius:20px;font-weight:300;">10분 단위 후불</span>
       <span style="font-size:10px;background:rgba(255,255,255,0.08);color:var(--brown-pale);padding:3px 9px;border-radius:20px;font-weight:300;">1인 1주문 필수</span>
-      <span style="font-size:10px;background:rgba(255,255,255,0.08);color:var(--brown-pale);padding:3px 9px;border-radius:20px;font-weight:300;">시간 제한 없음</span>
+    </div>
+  </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">와이파이</div><div class="sh-line"></div></div>
+  <div style="margin:0 20px 6px;background:white;border-radius:10px;border:1px solid var(--cream-dark);overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--cream-dark);">
+      <div style="width:36px;height:36px;background:var(--cream-dark);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="22" height="18" viewBox="0 0 22 18" fill="none">
+          <path d="M11 14.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" fill="var(--brown-mid)"/>
+          <path d="M7.5 11.5C8.6 10.4 9.7 9.8 11 9.8s2.4.6 3.5 1.7" stroke="var(--brown-mid)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M4.5 8.5C6.2 6.8 8.5 5.8 11 5.8s4.8 1 6.5 2.7" stroke="var(--brown-mid)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M1.5 5.5C4 3 7.3 1.5 11 1.5s7 1.5 9.5 4" stroke="var(--brown-mid)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <div style="font-size:10px;color:var(--text-light);font-weight:300;letter-spacing:1px;margin-bottom:3px;">네트워크 이름</div>
+        <div style="font-size:14px;font-weight:500;color:var(--text-dark);">KT_WIFI_온나</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;">
+      <span style="font-size:22px;flex-shrink:0;">🔑</span>
+      <div>
+        <div style="font-size:10px;color:var(--text-light);font-weight:300;letter-spacing:1px;margin-bottom:3px;">비밀번호</div>
+        <div style="font-size:14px;font-weight:500;color:var(--text-dark);letter-spacing:2px;">onna251018</div>
+      </div>
     </div>
   </div>
   <div class="section-header"><div class="sh-line"></div><div class="sh-title">메뉴 바로가기</div><div class="sh-line"></div></div>
@@ -378,19 +388,73 @@ body {
     <div class="nav-card" onclick="goTo('menu')"><span class="nc-icon">☕</span><span class="nc-title">메뉴</span><span class="nc-desc">음료 · 스낵 · 식사</span></div>
     <div class="nav-card" onclick="goTo('game')"><span class="nc-icon">🎲</span><span class="nc-title">보드게임</span><span class="nc-desc">게임 목록 · 방법 안내</span></div>
     <div class="nav-card" onclick="goTo('facility')"><span class="nc-icon">🕹️</span><span class="nc-title">부대시설</span><span class="nc-desc">닌텐도 · 만화 · 기타</span></div>
-    <div class="nav-card" style="grid-column:1/-1;" onclick="goTo('inquiry')"><span class="nc-icon">💬</span><span class="nc-title">문의 · 건의사항</span><span class="nc-desc">궁금한 점이나 건의사항을 남겨주세요</span></div>
+    <div class="nav-card" onclick="goTo('event')" style="background:linear-gradient(135deg,var(--brown-deep),var(--brown-mid));border-color:var(--brown-mid);">
+      <span class="nc-icon">🎉</span>
+      <span class="nc-title" style="color:var(--cream);">이벤트</span>
+      <span class="nc-desc" style="color:var(--brown-pale);">네이버 리뷰 · 1시간 무료</span>
+    </div>
+    <div class="nav-card" onclick="goTo('inquiry')"><span class="nc-icon">💬</span><span class="nc-title">문의 · 건의사항</span><span class="nc-desc">궁금한 점이나 건의사항을 남겨주세요</span></div>
   </div>
+  <a href="https://www.instagram.com/onna_hadong" target="_blank"
+    style="display:flex;align-items:center;gap:12px;margin:10px 20px 6px;background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCAF45);border-radius:10px;padding:14px 18px;text-decoration:none;">
+    <div style="width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+        <rect x="2" y="2" width="20" height="20" rx="6" ry="6" fill="none" stroke="white" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4.5" fill="none" stroke="white" stroke-width="2"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="white"/>
+      </svg>
+    </div>
+    <div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.75);font-weight:300;margin-bottom:2px;">인스타그램</div>
+      <div style="font-size:14px;font-weight:500;color:white;">@onna_hadong</div>
+    </div>
+    <div style="margin-left:auto;font-size:18px;color:rgba(255,255,255,0.7);">›</div>
+  </a>
   <div class="bottom-space"></div>
 </div>
 
 <!-- ══ 이용안내 ══ -->
-<div id="page-info" class="page">
+<div id="page-info" class="page" style="position:relative;">
   <div class="top-header">
     <div class="back-btn" onclick="goTo('home')">‹</div>
     <div class="header-title">이용안내</div>
     <div class="header-sub">온나 보드게임카페</div>
   </div>
   <div class="brick-divider"></div>
+
+  <!-- 이벤트 스티키 버튼 + 말풍선 -->
+  <div style="position:sticky;top:60px;z-index:150;pointer-events:none;">
+    <div style="position:absolute;right:16px;top:8px;pointer-events:auto;">
+      <!-- 말풍선 팝업 -->
+      <div id="eventBalloon" style="display:none;position:absolute;right:0;top:54px;width:240px;background:white;border-radius:14px;border:1px solid var(--cream-dark);box-shadow:0 8px 24px rgba(0,0,0,0.12);overflow:visible;z-index:200;">
+        <!-- 말풍선 꼬리 (위쪽) -->
+        <div style="background:linear-gradient(135deg,var(--brown-deep),var(--brown-mid));padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-radius:14px 14px 0 0;">
+          <div style="font-family:'Noto Serif KR',serif;font-size:14px;color:var(--cream);font-weight:600;">🎉 진행중 이벤트</div>
+          <span onclick="closeBalloon()" style="color:var(--brown-pale);font-size:18px;cursor:pointer;line-height:1;">✕</span>
+        </div>
+        <div style="padding:14px 16px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="width:36px;height:36px;background:var(--brick);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">⭐</div>
+            <div>
+              <div style="font-size:13px;font-weight:500;color:var(--text-dark);margin-bottom:2px;">네이버 리뷰 이벤트</div>
+              <div style="font-size:11px;color:var(--text-light);font-weight:300;">리뷰 작성 시 1시간 무료!</div>
+            </div>
+          </div>
+          <div style="background:var(--cream);border-radius:8px;padding:10px 12px;font-size:11px;color:var(--text-mid);line-height:1.7;font-weight:300;">
+            📍 네이버 지도에서 <strong style="color:var(--text-dark);">온나 보드게임카페</strong> 검색<br>
+            ✏️ 방문자 리뷰 작성<br>
+            🎟️ 직원에게 화면 보여주기
+          </div>
+          <button onclick="goTo('event');closeBalloon();" style="width:100%;margin-top:10px;background:var(--brick);color:white;border:none;border-radius:8px;padding:10px;font-size:12px;font-weight:500;font-family:'Noto Sans KR',sans-serif;cursor:pointer;">자세히 보기 →</button>
+        </div>
+      </div>
+      <!-- 이벤트 버튼 -->
+      <button onclick="toggleBalloon()" style="width:46px;height:46px;background:var(--brick);border:none;border-radius:50%;box-shadow:0 4px 12px rgba(184,92,56,0.4);cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;position:relative;">
+        🎉
+        <div style="position:absolute;top:-2px;right:-2px;width:12px;height:12px;background:#4CAF50;border-radius:50%;border:2px solid white;"></div>
+      </button>
+    </div>
+  </div>
   <div class="section-header"><div class="sh-line"></div><div class="sh-title">영업시간</div><div class="sh-line"></div></div>
   <div class="hours-card">
     <div class="hours-row"><div class="day-badge weekday">평일</div><div class="hours-time">14:00 – 22:00</div></div>
@@ -402,48 +466,32 @@ body {
     <div class="price-label">기본 이용료</div>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
       <div style="display:flex;align-items:baseline;gap:6px;">
-        <span style="font-size:12px;color:var(--brown-pale);font-weight:300;min-width:36px;">성인</span>
-        <span class="price-amount" style="font-size:28px;">400</span>
-        <span class="price-unit">원 / 10분</span>
-        <span style="font-size:11px;color:var(--brown-pale);font-weight:300;">(2,400원/시간)</span>
-      </div>
-      <div style="display:flex;align-items:baseline;gap:6px;">
         <span style="font-size:12px;color:var(--brown-pale);font-weight:300;min-width:36px;">청소년</span>
         <span class="price-amount" style="font-size:28px;">300</span>
         <span class="price-unit">원 / 10분</span>
         <span style="font-size:11px;color:var(--brown-pale);font-weight:300;">(1,800원/시간)</span>
       </div>
+      <div style="display:flex;align-items:baseline;gap:6px;">
+        <span style="font-size:12px;color:var(--brown-pale);font-weight:300;min-width:36px;">성인</span>
+        <span class="price-amount" style="font-size:28px;">400</span>
+        <span class="price-unit">원 / 10분</span>
+        <span style="font-size:11px;color:var(--brown-pale);font-weight:300;">(2,400원/시간)</span>
+      </div>
     </div>
     <div class="price-tags">
       <div class="price-tag accent">10분 단위 후불결제</div>
       <div class="price-tag">1인 1주문 필수</div>
-      <div class="price-tag">시간 제한 없음</div>
     </div>
   </div>
   <div class="price-sub-grid">
     <div class="price-sub-card"><span class="psc-label">결제 방식</span><span class="psc-value">이용 후 후불<br>10분 단위 계산</span></div>
     <div class="price-sub-card"><span class="psc-label">1인 최소 주문</span><span class="psc-value">음료 또는 푸드<br>1가지 이상</span></div>
   </div>
-  <div class="section-header"><div class="sh-line"></div><div class="sh-title">예약안내</div><div class="sh-line"></div></div>
-  <div class="reserve-banner">
-    <div class="reserve-icon">🚶</div>
-    <div class="reserve-text">
-      <span class="rt-title">예약 없이 바로 방문하세요!</span>
-      <span class="rt-sub">별도 예약 없이 영업시간 내<br>자유롭게 방문하실 수 있어요.</span>
-    </div>
-  </div>
-  <div class="section-header"><div class="sh-line"></div><div class="sh-title">이용규칙</div><div class="sh-line"></div></div>
-  <div class="rules-card">
-    <div class="rule-item"><div class="rule-dot"></div><div class="rule-text">외부 음식 및 음료 반입 금지<span class="rule-sub">매장 내 음료·푸드 주문 후 이용해 주세요</span></div></div>
-    <div class="rule-item"><div class="rule-dot ok"></div><div class="rule-text">미성년자 이용 가능<span class="rule-sub">보호자 동반 여부 관계없이 이용 가능해요</span></div></div>
-    <div class="rule-item"><div class="rule-dot"></div><div class="rule-text">게임 부품 분실·파손 시 변상 책임<span class="rule-sub">소중한 게임을 함께 아껴주세요</span></div></div>
-    <div class="rule-item"><div class="rule-dot"></div><div class="rule-text">다른 손님을 위한 매너 음량 유지<span class="rule-sub">쾌적한 공간을 위해 협조 부탁드려요</span></div></div>
-  </div>
   <div class="section-header"><div class="sh-line"></div><div class="sh-title">위치 · 주차</div><div class="sh-line"></div></div>
   <div class="location-card">
-    <a class="map-placeholder" href="https://map.kakao.com/link/search/경남 하동군 하동읍 중앙로 28" target="_blank">
+    <a class="map-placeholder" href="https://map.naver.com/v5/search/경남 하동군 하동읍 중앙로 28 온나 보드게임카페" target="_blank">
       <div class="map-icon">🗺️</div>
-      <div class="map-label">지도에서 보기 (카카오맵)</div>
+      <div class="map-label">지도에서 보기 (네이버지도)</div>
     </a>
     <div class="location-info">
       <div class="loc-row"><div class="loc-icon">📍</div><div class="loc-text">경남 하동군 하동읍 중앙로 28<span class="loc-sub">온나 보드게임카페</span></div></div>
@@ -472,41 +520,48 @@ body {
   <div class="brick-divider"></div>
   <div class="order-notice"><span style="font-size:16px;flex-shrink:0;">☕</span><div class="on-text"><strong>1인 1주문 필수</strong> · 음료 또는 푸드 중 1가지 이상 주문해 주세요</div></div>
 
-  <!-- 룸별 주문 버튼 -->
+  <!-- 주문하기 버튼 -->
   <div style="margin:10px 20px 4px;">
-    <div style="font-size:11px;color:var(--text-light);letter-spacing:1px;font-weight:300;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
-      <span style="display:inline-block;width:20px;height:1px;background:var(--brown-pale);opacity:0.5;"></span>
-      주문하기 · 룸 번호를 눌러주세요
-      <span style="display:inline-block;width:20px;height:1px;background:var(--brown-pale);opacity:0.5;"></span>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;">
-      <button onclick="orderRoom(1)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
-        <span style="font-size:16px;">🛎️</span><span>룸 1</span>
-      </button>
-      <button onclick="orderRoom(2)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
-        <span style="font-size:16px;">🛎️</span><span>룸 2</span>
-      </button>
-      <button onclick="orderRoom(3)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
-        <span style="font-size:16px;">🛎️</span><span>룸 3</span>
-      </button>
-      <button onclick="orderRoom(4)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
-        <span style="font-size:16px;">🛎️</span><span>룸 4</span>
-      </button>
-      <button onclick="orderRoom(5)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
-        <span style="font-size:16px;">🛎️</span><span>룸 5</span>
-      </button>
-      <button onclick="orderRoom(6)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
-        <span style="font-size:16px;">🛎️</span><span>룸 6</span>
-      </button>
-      <button onclick="orderRoom(7)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
-        <span style="font-size:16px;">🛎️</span><span>룸 7</span>
-      </button>
-      <button onclick="orderRoom(8)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
-        <span style="font-size:16px;">🛎️</span><span>룸 8</span>
-      </button>
-    </div>
-    <div style="margin-top:8px;background:var(--cream-dark);border-radius:6px;padding:9px 13px;font-size:11px;color:var(--text-light);font-weight:300;line-height:1.5;border-left:3px solid var(--brick);">
-      🛒 버튼을 누르면 토스 주문 페이지가 새탭으로 열려요
+    <button onclick="openRoomModal()"
+      style="width:100%;background:var(--brick);color:white;border:none;border-radius:10px;padding:15px;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:600;cursor:pointer;letter-spacing:2px;display:flex;align-items:center;justify-content:center;gap:8px;animation:floatBtn 2.8s ease-in-out infinite;">
+      🛒 주문하기
+    </button>
+  </div>
+
+  <!-- 룸 선택 모달 -->
+  <div id="roomModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:999;align-items:flex-end;justify-content:center;">
+    <div style="background:var(--cream);width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:24px 20px 40px;animation:slideUp 0.25s ease;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+        <span style="font-family:'Noto Serif KR',serif;font-size:17px;font-weight:600;color:var(--text-dark);">룸 선택</span>
+        <span onclick="closeRoomModal()" style="font-size:22px;color:var(--text-light);cursor:pointer;line-height:1;padding:4px;">✕</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-light);font-weight:300;margin-bottom:14px;">이용 중인 룸 번호를 선택해주세요</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+        <button onclick="orderRoom(1)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:10px;padding:16px 6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <span style="font-size:18px;">🛎️</span><span>룸 1</span>
+        </button>
+        <button onclick="orderRoom(2)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:10px;padding:16px 6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <span style="font-size:18px;">🛎️</span><span>룸 2</span>
+        </button>
+        <button onclick="orderRoom(3)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:10px;padding:16px 6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <span style="font-size:18px;">🛎️</span><span>룸 3</span>
+        </button>
+        <button onclick="orderRoom(4)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:10px;padding:16px 6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <span style="font-size:18px;">🛎️</span><span>룸 4</span>
+        </button>
+        <button onclick="orderRoom(5)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:10px;padding:16px 6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <span style="font-size:18px;">🛎️</span><span>룸 5</span>
+        </button>
+        <button onclick="orderRoom(6)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:10px;padding:16px 6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <span style="font-size:18px;">🛎️</span><span>룸 6</span>
+        </button>
+        <button onclick="orderRoom(7)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:10px;padding:16px 6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <span style="font-size:18px;">🛎️</span><span>룸 7</span>
+        </button>
+        <button onclick="orderRoom(8)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:10px;padding:16px 6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <span style="font-size:18px;">🛎️</span><span>룸 8</span>
+        </button>
+      </div>
     </div>
   </div>
   <div class="cat-scroll">
@@ -601,13 +656,21 @@ body {
     <span class="search-icon">🔍</span>
     <input class="search-box" type="text" placeholder="게임 이름으로 검색하세요" id="searchInput" oninput="applyFilter()">
   </div>
-  <div class="filter-scroll">
-    <div class="filter-tab active" onclick="setFilter('all',this)">전체</div>
-    <div class="filter-tab" onclick="setFilter('1',this)">1인 가능</div>
-    <div class="filter-tab" onclick="setFilter('2',this)">2인</div>
-    <div class="filter-tab" onclick="setFilter('3',this)">3인</div>
-    <div class="filter-tab" onclick="setFilter('4',this)">4인</div>
-    <div class="filter-tab" onclick="setFilter('5',this)">5인 이상</div>
+  <div class="filter-scroll" id="peopleFilter">
+    <div class="filter-tab active" onclick="setFilter('people','all',this)">전체</div>
+    <div class="filter-tab" onclick="setFilter('people','1',this)">1인 가능</div>
+    <div class="filter-tab" onclick="setFilter('people','2',this)">2인</div>
+    <div class="filter-tab" onclick="setFilter('people','3',this)">3인</div>
+    <div class="filter-tab" onclick="setFilter('people','4',this)">4인</div>
+    <div class="filter-tab" onclick="setFilter('people','5',this)">5인 이상</div>
+  </div>
+  <div class="filter-scroll" id="diffFilter">
+    <div class="filter-tab active" onclick="setFilter('diff','all',this)">난이도 전체</div>
+    <div class="filter-tab" onclick="setFilter('diff','1',this)">🟢 입문</div>
+    <div class="filter-tab" onclick="setFilter('diff','2',this)">🔵 초급</div>
+    <div class="filter-tab" onclick="setFilter('diff','3',this)">🟡 중급</div>
+    <div class="filter-tab" onclick="setFilter('diff','4',this)">🔴 고급</div>
+    <div class="filter-tab" onclick="setFilter('diff','5',this)">⚫ 전문가</div>
   </div>
   <div class="result-count" id="resultCount"></div>
   <div class="game-list" id="gameList"></div>
@@ -624,13 +687,13 @@ body {
   <div class="brick-divider"></div>
   <div class="section-header"><div class="sh-line"></div><div class="sh-title">게임 기기</div><div class="sh-line"></div></div>
   <div class="facility-grid">
-    <div class="facility-card"><div class="facility-img crane"><svg width="80" height="90" viewBox="0 0 80 90"><rect x="20" y="4" width="40" height="50" rx="6" fill="#EF9A9A" stroke="#E57373" stroke-width="1.5"/><rect x="24" y="8" width="32" height="38" rx="4" fill="#FFCDD2"/><circle cx="36" cy="26" r="8" fill="#FF8A65"/><circle cx="36" cy="20" r="6" fill="#FF8A65"/><circle cx="33" cy="18" r="2" fill="white"/><circle cx="39" cy="18" r="2" fill="white"/><circle cx="33" cy="18" r="1" fill="#333"/><circle cx="39" cy="18" r="1" fill="#333"/><circle cx="50" cy="28" r="7" fill="#81C784"/><circle cx="50" cy="22" r="5" fill="#81C784"/><rect x="30" y="54" width="20" height="6" rx="2" fill="#BDBDBD"/><rect x="38" y="8" width="4" height="14" fill="#757575"/><rect x="10" y="60" width="60" height="6" rx="2" fill="#E57373"/><rect x="10" y="66" width="60" height="20" rx="4" fill="#FFCDD2"/></svg></div><div class="facility-info"><span class="facility-name">인형뽑기</span><span class="facility-desc">귀여운 인형을 직접 뽑아가세요!</span></div></div>
-    <div class="facility-card"><div class="facility-img janken"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="30" cy="50" r="22" fill="#A5D6A7" stroke="#81C784" stroke-width="1.5"/><rect x="18" y="42" width="24" height="16" rx="8" fill="#66BB6A"/><rect x="18" y="38" width="6" height="10" rx="3" fill="#66BB6A"/><rect x="25" y="36" width="6" height="12" rx="3" fill="#66BB6A"/><rect x="32" y="38" width="6" height="10" rx="3" fill="#66BB6A"/><circle cx="60" cy="50" r="22" fill="#FFCC80" stroke="#FFA726" stroke-width="1.5"/><rect x="52" y="46" width="6" height="14" rx="3" fill="#FFA726" transform="rotate(-15 55 53)"/><rect x="60" y="44" width="6" height="14" rx="3" fill="#FFA726" transform="rotate(15 63 51)"/><circle cx="57" cy="44" r="4" fill="#FFB74D"/><text x="45" y="22" text-anchor="middle" font-size="14" fill="#388E3C" font-weight="700">VS</text></svg></div><div class="facility-info"><span class="facility-name">짱깸뽀 게임</span><span class="facility-desc">가위바위보로 승부를 겨뤄요!</span></div></div>
-    <div class="facility-card"><div class="facility-img basketball"><svg width="90" height="100" viewBox="0 0 90 100"><rect x="40" y="5" width="4" height="35" fill="#9E9E9E"/><rect x="25" y="5" width="30" height="4" rx="2" fill="#9E9E9E"/><rect x="25" y="9" width="30" height="18" rx="2" fill="none" stroke="#BDBDBD" stroke-width="1.5"/><ellipse cx="40" cy="30" rx="14" ry="4" fill="none" stroke="#E65100" stroke-width="2.5"/><line x1="30" y1="30" x2="33" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="35" y1="30" x2="36" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="40" y1="30" x2="40" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="45" y1="30" x2="44" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="50" y1="30" x2="47" y2="44" stroke="#BDBDBD" stroke-width="1"/><circle cx="40" cy="72" r="18" fill="#E65100"/><path d="M40 54 Q50 64 40 90" fill="none" stroke="#3E2723" stroke-width="1.5"/><path d="M40 54 Q30 64 40 90" fill="none" stroke="#3E2723" stroke-width="1.5"/><path d="M22 72 Q32 62 58 72" fill="none" stroke="#3E2723" stroke-width="1.5"/></svg></div><div class="facility-info"><span class="facility-name">농구 게임</span><span class="facility-desc">제한 시간 안에 슛을 많이!</span></div></div>
-    <div class="facility-card"><div class="facility-img billiard"><svg width="90" height="90" viewBox="0 0 90 90"><rect x="8" y="20" width="74" height="50" rx="6" fill="#1B5E20" stroke="#0D3B0D" stroke-width="2"/><rect x="14" y="26" width="62" height="38" rx="3" fill="#2E7D32"/><rect x="8" y="20" width="74" height="7" rx="3" fill="#4E342E"/><rect x="8" y="63" width="74" height="7" rx="3" fill="#4E342E"/><circle cx="16" cy="27" r="4" fill="#0D0D0D"/><circle cx="74" cy="27" r="4" fill="#0D0D0D"/><circle cx="16" cy="63" r="4" fill="#0D0D0D"/><circle cx="74" cy="63" r="4" fill="#0D0D0D"/><circle cx="45" cy="27" r="3" fill="#0D0D0D"/><circle cx="45" cy="63" r="3" fill="#0D0D0D"/><circle cx="45" cy="45" r="7" fill="white" stroke="#ddd" stroke-width="0.5"/><circle cx="35" cy="38" r="6" fill="#F44336"/><circle cx="55" cy="38" r="6" fill="#2196F3"/><circle cx="35" cy="52" r="6" fill="#FF9800"/><circle cx="55" cy="52" r="6" fill="#9C27B0"/><line x1="70" y1="15" x2="30" y2="55" stroke="#8D6E63" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="facility-info"><span class="facility-name">포켓볼</span><span class="facility-desc">당구대에서 즐기는 포켓볼!</span></div></div>
-    <div class="facility-card"><div class="facility-img piano-key"><svg width="100" height="70" viewBox="0 0 100 70"><rect x="4" y="10" width="92" height="52" rx="5" fill="#2A1A0E"/><rect x="8" y="14" width="84" height="44" rx="3" fill="#1A0A00"/><rect x="10" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="22" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="34" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="46" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="58" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="70" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="82" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="17" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="29" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="53" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="65" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="77" y="16" width="8" height="22" rx="2" fill="#1A0A00"/></svg></div><div class="facility-info"><span class="facility-name">피아노</span><span class="facility-desc">감성 충전! 직접 연주해보세요</span></div></div>
-    <div class="facility-card"><div class="facility-img puzzle"><svg width="90" height="90" viewBox="0 0 90 90"><path d="M15 15 L38 15 Q38 22 45 22 Q52 22 52 15 L75 15 L75 38 Q68 38 68 45 Q68 52 75 52 L75 75 L52 75 Q52 68 45 68 Q38 68 38 75 L15 75 L15 52 Q22 52 22 45 Q22 38 15 38 Z" fill="#9FA8DA" stroke="#7986CB" stroke-width="1.5"/><g transform="translate(60 8) rotate(-20)"><path d="M0 0 L14 0 Q14 5 18 5 Q22 5 22 0 L22 14 L14 14 L14 22 L0 22 Z" fill="#3F51B5" stroke="#303F9F" stroke-width="1"/></g></svg></div><div class="facility-info"><span class="facility-name">직소퍼즐</span><span class="facility-desc">천천히 맞추는 힐링 퍼즐!</span></div></div>
-    <div class="facility-card"><div class="facility-img dart"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="36" fill="#212121"/><circle cx="45" cy="45" r="32" fill="#F44336"/><circle cx="45" cy="45" r="26" fill="#212121"/><circle cx="45" cy="45" r="20" fill="#F44336"/><circle cx="45" cy="45" r="14" fill="#212121"/><circle cx="45" cy="45" r="9" fill="#4CAF50"/><circle cx="45" cy="45" r="5" fill="#F44336"/><circle cx="45" cy="45" r="2" fill="#212121"/><line x1="45" y1="9" x2="45" y2="81" stroke="#212121" stroke-width="0.8" opacity="0.5"/><line x1="9" y1="45" x2="81" y2="45" stroke="#212121" stroke-width="0.8" opacity="0.5"/><line x1="72" y1="18" x2="49" y2="41" stroke="#9E9E9E" stroke-width="2" stroke-linecap="round"/><polygon points="49,41 45,45 52,43" fill="#CFD8DC"/></svg></div><div class="facility-info"><span class="facility-name">다트머신</span><span class="facility-desc">과녁을 향해 정확하게!</span></div></div>
+    <div class="facility-card"><div class="facility-img crane"><svg width="80" height="90" viewBox="0 0 80 90"><rect x="20" y="4" width="40" height="50" rx="6" fill="#EF9A9A" stroke="#E57373" stroke-width="1.5"/><rect x="24" y="8" width="32" height="38" rx="4" fill="#FFCDD2"/><circle cx="36" cy="26" r="8" fill="#FF8A65"/><circle cx="36" cy="20" r="6" fill="#FF8A65"/><circle cx="33" cy="18" r="2" fill="white"/><circle cx="39" cy="18" r="2" fill="white"/><circle cx="33" cy="18" r="1" fill="#333"/><circle cx="39" cy="18" r="1" fill="#333"/><circle cx="50" cy="28" r="7" fill="#81C784"/><circle cx="50" cy="22" r="5" fill="#81C784"/><rect x="30" y="54" width="20" height="6" rx="2" fill="#BDBDBD"/><rect x="38" y="8" width="4" height="14" fill="#757575"/><rect x="10" y="60" width="60" height="6" rx="2" fill="#E57373"/><rect x="10" y="66" width="60" height="20" rx="4" fill="#FFCDD2"/></svg></div><div class="facility-info"><span class="facility-name">인형뽑기</span><span style="font-size:11px;font-weight:500;color:var(--brick);display:block;margin-bottom:2px;">500원</span><span class="facility-desc">귀여운 인형을 직접 뽑아가세요!</span></div></div>
+    <div class="facility-card"><div class="facility-img janken"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="30" cy="50" r="22" fill="#A5D6A7" stroke="#81C784" stroke-width="1.5"/><rect x="18" y="42" width="24" height="16" rx="8" fill="#66BB6A"/><rect x="18" y="38" width="6" height="10" rx="3" fill="#66BB6A"/><rect x="25" y="36" width="6" height="12" rx="3" fill="#66BB6A"/><rect x="32" y="38" width="6" height="10" rx="3" fill="#66BB6A"/><circle cx="60" cy="50" r="22" fill="#FFCC80" stroke="#FFA726" stroke-width="1.5"/><rect x="52" y="46" width="6" height="14" rx="3" fill="#FFA726" transform="rotate(-15 55 53)"/><rect x="60" y="44" width="6" height="14" rx="3" fill="#FFA726" transform="rotate(15 63 51)"/><circle cx="57" cy="44" r="4" fill="#FFB74D"/><text x="45" y="22" text-anchor="middle" font-size="14" fill="#388E3C" font-weight="700">VS</text></svg></div><div class="facility-info"><span class="facility-name">짱깸뽀 게임</span><span style="font-size:11px;font-weight:500;color:var(--brick);display:block;margin-bottom:2px;">100원 · 미성년자 이용 불가</span><span class="facility-desc">가위바위보로 승부를 겨뤄요!</span></div></div>
+    <div class="facility-card"><div class="facility-img basketball"><svg width="90" height="100" viewBox="0 0 90 100"><rect x="40" y="5" width="4" height="35" fill="#9E9E9E"/><rect x="25" y="5" width="30" height="4" rx="2" fill="#9E9E9E"/><rect x="25" y="9" width="30" height="18" rx="2" fill="none" stroke="#BDBDBD" stroke-width="1.5"/><ellipse cx="40" cy="30" rx="14" ry="4" fill="none" stroke="#E65100" stroke-width="2.5"/><line x1="30" y1="30" x2="33" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="35" y1="30" x2="36" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="40" y1="30" x2="40" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="45" y1="30" x2="44" y2="44" stroke="#BDBDBD" stroke-width="1"/><line x1="50" y1="30" x2="47" y2="44" stroke="#BDBDBD" stroke-width="1"/><circle cx="40" cy="72" r="18" fill="#E65100"/><path d="M40 54 Q50 64 40 90" fill="none" stroke="#3E2723" stroke-width="1.5"/><path d="M40 54 Q30 64 40 90" fill="none" stroke="#3E2723" stroke-width="1.5"/><path d="M22 72 Q32 62 58 72" fill="none" stroke="#3E2723" stroke-width="1.5"/></svg></div><div class="facility-info"><span class="facility-name">농구 게임</span><span style="font-size:11px;font-weight:500;color:#5A9E6F;display:block;margin-bottom:2px;">무료</span><span class="facility-desc">제한 시간 안에 슛을 많이!</span></div></div>
+    <div class="facility-card"><div class="facility-img billiard"><svg width="90" height="90" viewBox="0 0 90 90"><rect x="8" y="20" width="74" height="50" rx="6" fill="#1B5E20" stroke="#0D3B0D" stroke-width="2"/><rect x="14" y="26" width="62" height="38" rx="3" fill="#2E7D32"/><rect x="8" y="20" width="74" height="7" rx="3" fill="#4E342E"/><rect x="8" y="63" width="74" height="7" rx="3" fill="#4E342E"/><circle cx="16" cy="27" r="4" fill="#0D0D0D"/><circle cx="74" cy="27" r="4" fill="#0D0D0D"/><circle cx="16" cy="63" r="4" fill="#0D0D0D"/><circle cx="74" cy="63" r="4" fill="#0D0D0D"/><circle cx="45" cy="27" r="3" fill="#0D0D0D"/><circle cx="45" cy="63" r="3" fill="#0D0D0D"/><circle cx="45" cy="45" r="7" fill="white" stroke="#ddd" stroke-width="0.5"/><circle cx="35" cy="38" r="6" fill="#F44336"/><circle cx="55" cy="38" r="6" fill="#2196F3"/><circle cx="35" cy="52" r="6" fill="#FF9800"/><circle cx="55" cy="52" r="6" fill="#9C27B0"/><line x1="70" y1="15" x2="30" y2="55" stroke="#8D6E63" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="facility-info"><span class="facility-name">포켓볼</span><span style="font-size:11px;font-weight:500;color:#5A9E6F;display:block;margin-bottom:2px;">무료</span><span class="facility-desc">당구대에서 즐기는 포켓볼!</span></div></div>
+    <div class="facility-card"><div class="facility-img piano-key"><svg width="100" height="70" viewBox="0 0 100 70"><rect x="4" y="10" width="92" height="52" rx="5" fill="#2A1A0E"/><rect x="8" y="14" width="84" height="44" rx="3" fill="#1A0A00"/><rect x="10" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="22" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="34" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="46" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="58" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="70" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="82" y="16" width="10" height="36" rx="2" fill="white" stroke="#ddd" stroke-width="0.5"/><rect x="17" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="29" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="53" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="65" y="16" width="8" height="22" rx="2" fill="#1A0A00"/><rect x="77" y="16" width="8" height="22" rx="2" fill="#1A0A00"/></svg></div><div class="facility-info"><span class="facility-name">피아노</span><span style="font-size:11px;font-weight:500;color:#5A9E6F;display:block;margin-bottom:2px;">무료</span><span class="facility-desc">감성 충전! 직접 연주해보세요</span></div></div>
+    <div class="facility-card"><div class="facility-img puzzle"><svg width="90" height="90" viewBox="0 0 90 90"><path d="M15 15 L38 15 Q38 22 45 22 Q52 22 52 15 L75 15 L75 38 Q68 38 68 45 Q68 52 75 52 L75 75 L52 75 Q52 68 45 68 Q38 68 38 75 L15 75 L15 52 Q22 52 22 45 Q22 38 15 38 Z" fill="#9FA8DA" stroke="#7986CB" stroke-width="1.5"/><g transform="translate(60 8) rotate(-20)"><path d="M0 0 L14 0 Q14 5 18 5 Q22 5 22 0 L22 14 L14 14 L14 22 L0 22 Z" fill="#3F51B5" stroke="#303F9F" stroke-width="1"/></g></svg></div><div class="facility-info"><span class="facility-name">직소퍼즐</span><span style="font-size:11px;font-weight:500;color:#5A9E6F;display:block;margin-bottom:2px;">무료</span><span class="facility-desc">천천히 맞추는 힐링 퍼즐!</span></div></div>
+    <div class="facility-card"><div class="facility-img dart"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="36" fill="#212121"/><circle cx="45" cy="45" r="32" fill="#F44336"/><circle cx="45" cy="45" r="26" fill="#212121"/><circle cx="45" cy="45" r="20" fill="#F44336"/><circle cx="45" cy="45" r="14" fill="#212121"/><circle cx="45" cy="45" r="9" fill="#4CAF50"/><circle cx="45" cy="45" r="5" fill="#F44336"/><circle cx="45" cy="45" r="2" fill="#212121"/><line x1="45" y1="9" x2="45" y2="81" stroke="#212121" stroke-width="0.8" opacity="0.5"/><line x1="9" y1="45" x2="81" y2="45" stroke="#212121" stroke-width="0.8" opacity="0.5"/><line x1="72" y1="18" x2="49" y2="41" stroke="#9E9E9E" stroke-width="2" stroke-linecap="round"/><polygon points="49,41 45,45 52,43" fill="#CFD8DC"/></svg></div><div class="facility-info"><span class="facility-name">다트머신</span><span style="font-size:11px;font-weight:500;color:var(--brick);display:block;margin-bottom:2px;">1,000원 (24번)</span><span class="facility-desc">과녁을 향해 정확하게!</span></div></div>
   </div>
   <div class="section-header"><div class="sh-line"></div><div class="sh-title">닌텐도 스위치</div><div class="sh-line"></div></div>
   <div class="nintendo-header"><div class="nintendo-icon-wrap">🎮</div><div><div class="nintendo-title">Nintendo Switch</div><div class="nintendo-sub">7가지 타이틀 · 함께 즐겨요!</div></div></div>
@@ -653,11 +716,61 @@ body {
     <div class="manga-card"><div class="manga-cover mc-levelup"><div class="manga-spine ms-levelup"></div><span class="manga-label">나혼자<br>레벨업</span></div><div class="manga-title">나혼자만 레벨업</div></div>
     <div class="manga-card"><div class="manga-cover mc-chainsaw"><div class="manga-spine ms-chainsaw"></div><span class="manga-label">Chainsaw<br>Man</span></div><div class="manga-title">체인소맨</div></div>
   </div>
-  <div class="notice-bar">📸 사진 준비 중이에요 · 실제 사진으로 교체하면 더 생생하게 보여드릴게요!</div>
   <div class="bottom-space"></div>
 </div>
 
-<!-- ══ 문의·건의 ══ -->
+<!-- ══ 이벤트 ══ -->
+<!-- ══ 이벤트 ══ -->
+<div id="page-event" class="page">
+  <div class="top-header">
+    <div class="back-btn" onclick="goTo('home')">‹</div>
+    <div class="header-title">이벤트</div>
+    <div class="header-sub">온나 보드게임카페</div>
+  </div>
+  <div class="brick-divider"></div>
+  <div style="margin:16px 20px 0;background:var(--brick);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:10px;">
+    <span style="font-size:20px;flex-shrink:0;">🎉</span>
+    <div><div style="font-size:11px;color:rgba(255,255,255,0.7);font-weight:300;letter-spacing:1px;margin-bottom:2px;">현재 진행중</div><div style="font-size:14px;color:white;font-weight:500;">네이버 리뷰 이벤트</div></div>
+    <div style="margin-left:auto;background:rgba(255,255,255,0.2);border-radius:20px;padding:4px 10px;font-size:10px;color:white;font-weight:300;white-space:nowrap;">진행중</div>
+  </div>
+  <div style="margin:12px 20px 0;background:white;border-radius:12px;border:1px solid var(--cream-dark);overflow:hidden;">
+    <div style="background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 100%);padding:28px 20px;text-align:center;position:relative;overflow:hidden;">
+      <div style="font-size:44px;margin-bottom:10px;">⭐</div>
+      <div style="font-family:'Noto Serif KR',serif;font-size:20px;color:var(--cream);font-weight:700;letter-spacing:1px;margin-bottom:6px;">네이버 리뷰 이벤트</div>
+      <div style="font-size:12px;color:var(--brown-pale);font-weight:300;">리뷰 한 줄이 1시간의 여유로!</div>
+    </div>
+    <div style="padding:20px 18px 0;">
+      <div style="font-size:11px;color:var(--text-light);letter-spacing:1.5px;font-weight:300;margin-bottom:12px;">EVENT BENEFIT</div>
+      <div style="background:var(--cream);border-radius:8px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+        <div style="width:44px;height:44px;background:var(--brick);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🎟️</div>
+        <div><div style="font-size:15px;font-weight:500;color:var(--text-dark);margin-bottom:3px;">1인 1시간 무료이용권</div><div style="font-size:12px;color:var(--text-light);font-weight:300;">네이버 리뷰 작성 시 즉시 제공</div></div>
+      </div>
+    </div>
+    <div style="padding:16px 18px 0;">
+      <div style="font-size:11px;color:var(--text-light);letter-spacing:1.5px;font-weight:300;margin-bottom:12px;">HOW TO</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div style="width:24px;height:24px;background:var(--brown-deep);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--cream);font-weight:500;flex-shrink:0;margin-top:1px;">1</div>
+          <div style="font-size:13px;color:var(--text-dark);line-height:1.6;">네이버 지도에서 <strong>온나 보드게임카페</strong>를 검색해주세요</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div style="width:24px;height:24px;background:var(--brown-deep);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--cream);font-weight:500;flex-shrink:0;margin-top:1px;">2</div>
+          <div style="font-size:13px;color:var(--text-dark);line-height:1.6;">방문자 리뷰를 작성해주세요</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div style="width:24px;height:24px;background:var(--brown-deep);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--cream);font-weight:500;flex-shrink:0;margin-top:1px;">3</div>
+          <div style="font-size:13px;color:var(--text-dark);line-height:1.6;">직원에게 리뷰 화면을 보여주시면 <strong>1시간 무료이용권</strong>을 드려요!</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin:16px 18px 18px;background:var(--cream-dark);border-radius:8px;padding:12px 14px;border-left:3px solid var(--brown-pale);">
+      <div style="font-size:11px;color:var(--text-mid);font-weight:500;margin-bottom:6px;">유의사항</div>
+      <div style="font-size:11px;color:var(--text-light);font-weight:300;line-height:1.8;">· 1인 1회 참여 가능해요<br>· 리뷰 작성 후 당일 사용 가능해요<br>· 이벤트는 사전 공지 없이 종료될 수 있어요</div>
+    </div>
+  </div>
+  <div class="bottom-space"></div>
+</div>
+
 <div id="page-inquiry" class="page">
   <div class="top-header">
     <div class="back-btn" onclick="goTo('home')">‹</div>
@@ -752,10 +865,11 @@ body {
 <script>
 // ── 페이지 이동 ──
 function goTo(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.page').forEach(p => { p.style.display = 'none'; p.classList.remove('active'); });
+  var target = document.getElementById('page-' + id);
+  if (target) { target.style.display = 'block'; target.classList.add('active'); }
   document.querySelectorAll('.bn-item').forEach(b => b.classList.remove('active'));
-  const bn = document.getElementById('bn-' + id);
+  var bn = document.getElementById('bn-' + id);
   if (bn) bn.classList.add('active');
   window.scrollTo(0, 0);
 }
@@ -896,10 +1010,16 @@ const GAMES = [
 ];
 
 let currentPeople = 'all';
+let currentDiff = 'all';
 
-function setFilter(val, el) {
-  currentPeople = val;
-  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+function setFilter(type, val, el) {
+  if (type === 'people') {
+    currentPeople = val;
+    document.querySelectorAll('#peopleFilter .filter-tab').forEach(t => t.classList.remove('active'));
+  } else {
+    currentDiff = val;
+    document.querySelectorAll('#diffFilter .filter-tab').forEach(t => t.classList.remove('active'));
+  }
   el.classList.add('active');
   applyFilter();
 }
@@ -914,11 +1034,14 @@ function applyFilter() {
     else if (currentPeople === '3') matchPeople = g.min <= 3 && g.max >= 3;
     else if (currentPeople === '4') matchPeople = g.min <= 4 && g.max >= 4;
     else if (currentPeople === '5') matchPeople = g.max >= 5;
-    return matchSearch && matchPeople;
+    const matchDiff = currentDiff === 'all' || g.diff === parseInt(currentDiff);
+    return matchSearch && matchPeople && matchDiff;
   });
   renderGames(filtered);
   document.getElementById('resultCount').textContent =
-    currentPeople === 'all' && !q ? `전체 ${GAMES.length}개 게임` : `${filtered.length}개 게임`;
+    currentPeople === 'all' && currentDiff === 'all' && !q
+      ? `전체 ${GAMES.length}개 게임`
+      : `${filtered.length}개 게임`;
 }
 
 function renderGames(list) {
@@ -961,6 +1084,23 @@ function toggleCard(i) {
 
 applyFilter();
 
+// ── 이벤트 말풍선 ──
+function toggleBalloon() {
+  var b = document.getElementById('eventBalloon');
+  b.style.display = b.style.display === 'none' ? 'block' : 'none';
+}
+function closeBalloon() {
+  document.getElementById('eventBalloon').style.display = 'none';
+}
+document.addEventListener('click', function(e) {
+  var balloon = document.getElementById('eventBalloon');
+  if (balloon && balloon.style.display !== 'none') {
+    if (!balloon.contains(e.target) && !e.target.closest('button[onclick*="toggleBalloon"]')) {
+      closeBalloon();
+    }
+  }
+});
+
 // ── 룸별 주문 ──
 const ROOM_URLS = {
   1: 'https://toss.place/_t/qryGTWrrzToZ',
@@ -972,9 +1112,22 @@ const ROOM_URLS = {
   7: 'https://toss.place/_t/qryGTWrrzpik',
   8: 'https://toss.place/_t/qryGTWrrzQ4o',
 };
+function openRoomModal() {
+  var m = document.getElementById('roomModal');
+  m.style.display = 'flex';
+}
+function closeRoomModal() {
+  document.getElementById('roomModal').style.display = 'none';
+}
 function orderRoom(n) {
+  closeRoomModal();
   window.open(ROOM_URLS[n], '_blank');
 }
+// 모달 바깥 클릭 시 닫기
+document.addEventListener('click', function(e) {
+  var modal = document.getElementById('roomModal');
+  if (modal && e.target === modal) closeRoomModal();
+});
 
 // ── 문의·건의 ──
 const ADMIN_PW = 'onna1234'; // ← 원하시는 비밀번호로 바꾸세요
@@ -1124,6 +1277,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   renderPosts();
 });
-
+</script>
 </body>
 </html>
