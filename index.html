@@ -18,8 +18,7 @@
   --text-dark: #2A1A0E;
   --text-mid: #5C3D1E;
   --text-light: #8B6340;
-  --star-on: #D4A017;
-  --star-off: #DDD0B8;
+  --diff-color: #5C3D1E;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; }
@@ -247,8 +246,12 @@ body {
 .game-name { font-size: 14px; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 4px; }
 .game-meta { display: flex; align-items: center; gap: 8px; }
 .meta-people { font-size: 11px; color: var(--text-light); font-weight: 300; }
-.stars { display: flex; gap: 1px; }
-.star { font-size: 11px; }
+.diff-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+.diff-1 { background: #E8F5E9; color: #2E7D32; }
+.diff-2 { background: #E3F2FD; color: #1565C0; }
+.diff-3 { background: #FFF8E1; color: #F57F17; }
+.diff-4 { background: #FBE9E7; color: #BF360C; }
+.diff-5 { background: #4A1A0A; color: #FFCCBC; }
 .game-arrow { color: var(--brown-pale); font-size: 13px; transition: transform 0.2s; flex-shrink: 0; }
 .game-card.expanded .game-arrow { transform: rotate(180deg); }
 .game-detail { display: none; border-top: 1px solid var(--cream-dark); padding: 12px 14px; background: #FFFCF8; }
@@ -343,12 +346,39 @@ body {
     <div class="hs-row"><span class="hs-day">주말 · 공휴일</span><span class="hs-time">11:00 – 22:00</span></div>
     <div class="hs-row"><span class="hs-day">매월 마지막 월요일</span><span class="hs-badge">정기휴무</span></div>
   </div>
+  <div class="section-header"><div class="sh-line"></div><div class="sh-title">이용요금</div><div class="sh-line"></div></div>
+  <div style="margin:0 20px 6px;background:var(--brown-deep);border-radius:10px;overflow:hidden;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);">
+      <div style="background:var(--brown-deep);padding:16px 18px;">
+        <div style="font-size:10px;color:var(--brown-pale);letter-spacing:1.5px;font-weight:300;margin-bottom:6px;">성인</div>
+        <div style="display:flex;align-items:baseline;gap:3px;">
+          <span style="font-family:'Noto Serif KR',serif;font-size:26px;color:var(--cream);font-weight:700;">400</span>
+          <span style="font-size:11px;color:var(--brown-pale);font-weight:300;">원/10분</span>
+        </div>
+        <div style="font-size:10px;color:var(--brown-pale);margin-top:4px;font-weight:300;">시간당 2,400원</div>
+      </div>
+      <div style="background:var(--brown-mid);padding:16px 18px;">
+        <div style="font-size:10px;color:var(--brown-pale);letter-spacing:1.5px;font-weight:300;margin-bottom:6px;">청소년</div>
+        <div style="display:flex;align-items:baseline;gap:3px;">
+          <span style="font-family:'Noto Serif KR',serif;font-size:26px;color:var(--cream);font-weight:700;">300</span>
+          <span style="font-size:11px;color:var(--brown-pale);font-weight:300;">원/10분</span>
+        </div>
+        <div style="font-size:10px;color:var(--brown-pale);margin-top:4px;font-weight:300;">시간당 1,800원</div>
+      </div>
+    </div>
+    <div style="padding:10px 18px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.07);">
+      <span style="font-size:10px;background:var(--brick);color:var(--cream);padding:3px 9px;border-radius:20px;font-weight:300;">10분 단위 후불</span>
+      <span style="font-size:10px;background:rgba(255,255,255,0.08);color:var(--brown-pale);padding:3px 9px;border-radius:20px;font-weight:300;">1인 1주문 필수</span>
+      <span style="font-size:10px;background:rgba(255,255,255,0.08);color:var(--brown-pale);padding:3px 9px;border-radius:20px;font-weight:300;">시간 제한 없음</span>
+    </div>
+  </div>
   <div class="section-header"><div class="sh-line"></div><div class="sh-title">메뉴 바로가기</div><div class="sh-line"></div></div>
-  <div class="nav-tabs">
+  <div class="nav-tabs" style="grid-template-columns:1fr 1fr;">
     <div class="nav-card" onclick="goTo('info')"><span class="nc-icon">📋</span><span class="nc-title">이용안내</span><span class="nc-desc">요금 · 규칙 · 이용방법</span></div>
     <div class="nav-card" onclick="goTo('menu')"><span class="nc-icon">☕</span><span class="nc-title">메뉴</span><span class="nc-desc">음료 · 스낵 · 식사</span></div>
     <div class="nav-card" onclick="goTo('game')"><span class="nc-icon">🎲</span><span class="nc-title">보드게임</span><span class="nc-desc">게임 목록 · 방법 안내</span></div>
     <div class="nav-card" onclick="goTo('facility')"><span class="nc-icon">🕹️</span><span class="nc-title">부대시설</span><span class="nc-desc">닌텐도 · 만화 · 기타</span></div>
+    <div class="nav-card" style="grid-column:1/-1;" onclick="goTo('inquiry')"><span class="nc-icon">💬</span><span class="nc-title">문의 · 건의사항</span><span class="nc-desc">궁금한 점이나 건의사항을 남겨주세요</span></div>
   </div>
   <div class="bottom-space"></div>
 </div>
@@ -370,7 +400,20 @@ body {
   <div class="section-header"><div class="sh-line"></div><div class="sh-title">이용요금</div><div class="sh-line"></div></div>
   <div class="price-main">
     <div class="price-label">기본 이용료</div>
-    <div><span class="price-amount">1,800</span><span class="price-unit">원 / 1시간</span></div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+      <div style="display:flex;align-items:baseline;gap:6px;">
+        <span style="font-size:12px;color:var(--brown-pale);font-weight:300;min-width:36px;">성인</span>
+        <span class="price-amount" style="font-size:28px;">400</span>
+        <span class="price-unit">원 / 10분</span>
+        <span style="font-size:11px;color:var(--brown-pale);font-weight:300;">(2,400원/시간)</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:6px;">
+        <span style="font-size:12px;color:var(--brown-pale);font-weight:300;min-width:36px;">청소년</span>
+        <span class="price-amount" style="font-size:28px;">300</span>
+        <span class="price-unit">원 / 10분</span>
+        <span style="font-size:11px;color:var(--brown-pale);font-weight:300;">(1,800원/시간)</span>
+      </div>
+    </div>
     <div class="price-tags">
       <div class="price-tag accent">10분 단위 후불결제</div>
       <div class="price-tag">1인 1주문 필수</div>
@@ -409,7 +452,7 @@ body {
   </div>
   <div class="section-header"><div class="sh-line"></div><div class="sh-title">자주 묻는 질문</div><div class="sh-line"></div></div>
   <div class="faq-list">
-    <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">시간 제한이 있나요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">시간 제한 없이 자유롭게 이용하실 수 있어요. 요금은 이용하신 시간을 10분 단위로 계산해 퇴장 시 후불로 결제하시면 됩니다.</div></div>
+    <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">시간 제한이 있나요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">시간 제한 없이 자유롭게 이용하실 수 있어요. 요금은 성인 10분당 400원, 청소년 10분당 300원으로 이용하신 시간을 10분 단위로 계산해 퇴장 시 후불로 결제하시면 됩니다.</div></div>
     <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">혼자 와도 괜찮나요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">물론이죠! 1인 방문도 환영해요. 혼자 즐기기 좋은 솔로 게임도 다양하게 구비되어 있어요.</div></div>
     <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">어린이도 이용할 수 있나요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">네, 미성년자도 이용 가능해요. 어린이용 게임도 따로 구비되어 있으니 가족 단위 방문도 환영합니다!</div></div>
     <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span class="faq-q-badge">Q</span><span class="faq-q-text">외부 음식을 가져와도 되나요?</span><span class="faq-arrow">▼</span></div><div class="faq-a">외부 음식 및 음료 반입은 불가합니다. 매장 내 다양한 음료와 푸드 메뉴를 이용해 주세요.</div></div>
@@ -428,6 +471,44 @@ body {
   </div>
   <div class="brick-divider"></div>
   <div class="order-notice"><span style="font-size:16px;flex-shrink:0;">☕</span><div class="on-text"><strong>1인 1주문 필수</strong> · 음료 또는 푸드 중 1가지 이상 주문해 주세요</div></div>
+
+  <!-- 룸별 주문 버튼 -->
+  <div style="margin:10px 20px 4px;">
+    <div style="font-size:11px;color:var(--text-light);letter-spacing:1px;font-weight:300;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
+      <span style="display:inline-block;width:20px;height:1px;background:var(--brown-pale);opacity:0.5;"></span>
+      주문하기 · 룸 번호를 눌러주세요
+      <span style="display:inline-block;width:20px;height:1px;background:var(--brown-pale);opacity:0.5;"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;">
+      <button onclick="orderRoom(1)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
+        <span style="font-size:16px;">🛎️</span><span>룸 1</span>
+      </button>
+      <button onclick="orderRoom(2)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
+        <span style="font-size:16px;">🛎️</span><span>룸 2</span>
+      </button>
+      <button onclick="orderRoom(3)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
+        <span style="font-size:16px;">🛎️</span><span>룸 3</span>
+      </button>
+      <button onclick="orderRoom(4)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
+        <span style="font-size:16px;">🛎️</span><span>룸 4</span>
+      </button>
+      <button onclick="orderRoom(5)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
+        <span style="font-size:16px;">🛎️</span><span>룸 5</span>
+      </button>
+      <button onclick="orderRoom(6)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
+        <span style="font-size:16px;">🛎️</span><span>룸 6</span>
+      </button>
+      <button onclick="orderRoom(7)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
+        <span style="font-size:16px;">🛎️</span><span>룸 7</span>
+      </button>
+      <button onclick="orderRoom(8)" style="background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px 6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background 0.15s;" onmousedown="this.style.background='var(--brick)'" onmouseup="this.style.background='var(--brown-deep)'" ontouchstart="this.style.background='var(--brick)'" ontouchend="this.style.background='var(--brown-deep)'">
+        <span style="font-size:16px;">🛎️</span><span>룸 8</span>
+      </button>
+    </div>
+    <div style="margin-top:8px;background:var(--cream-dark);border-radius:6px;padding:9px 13px;font-size:11px;color:var(--text-light);font-weight:300;line-height:1.5;border-left:3px solid var(--brick);">
+      🛒 버튼을 누르면 토스 주문 페이지가 새탭으로 열려요
+    </div>
+  </div>
   <div class="cat-scroll">
     <div class="cat-tab active" onclick="showCat('all',this)">전체</div>
     <div class="cat-tab" onclick="showCat('coffee',this)">커피</div>
@@ -573,6 +654,89 @@ body {
     <div class="manga-card"><div class="manga-cover mc-chainsaw"><div class="manga-spine ms-chainsaw"></div><span class="manga-label">Chainsaw<br>Man</span></div><div class="manga-title">체인소맨</div></div>
   </div>
   <div class="notice-bar">📸 사진 준비 중이에요 · 실제 사진으로 교체하면 더 생생하게 보여드릴게요!</div>
+  <div class="bottom-space"></div>
+</div>
+
+<!-- ══ 문의·건의 ══ -->
+<div id="page-inquiry" class="page">
+  <div class="top-header">
+    <div class="back-btn" onclick="goTo('home')">‹</div>
+    <div class="header-title">문의 · 건의</div>
+    <div class="header-sub">온나 보드게임카페</div>
+  </div>
+  <div class="brick-divider"></div>
+
+  <!-- 탭 전환: 문의목록 / 글쓰기 / 관리자 -->
+  <div style="display:flex;gap:0;margin:14px 20px 0;border:1px solid var(--cream-dark);border-radius:8px;overflow:hidden;">
+    <div class="iq-tab active" id="tab-list" onclick="showIqTab('list')" style="flex:1;padding:10px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;background:var(--brown-deep);color:var(--cream);">📋 목록</div>
+    <div class="iq-tab" id="tab-write" onclick="showIqTab('write')" style="flex:1;padding:10px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;background:white;color:var(--text-light);border-left:1px solid var(--cream-dark);">✏️ 글쓰기</div>
+    <div class="iq-tab" id="tab-admin" onclick="showIqTab('admin')" style="flex:1;padding:10px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;background:white;color:var(--text-light);border-left:1px solid var(--cream-dark);">🔑 관리자</div>
+  </div>
+
+  <!-- 목록 탭 -->
+  <div id="iq-list" style="padding:12px 20px 0;">
+    <div id="postList"></div>
+    <div id="emptyMsg" style="text-align:center;padding:40px 20px;color:var(--text-light);font-size:13px;font-weight:300;display:none;">
+      <span style="font-size:32px;display:block;margin-bottom:10px;">💬</span>
+      아직 문의가 없어요. 첫 번째로 남겨주세요!
+    </div>
+  </div>
+
+  <!-- 글쓰기 탭 -->
+  <div id="iq-write" style="padding:14px 20px 0;display:none;">
+    <div style="background:white;border:1px solid var(--cream-dark);border-radius:10px;padding:16px;">
+      <div style="margin-bottom:12px;">
+        <label style="font-size:11px;color:var(--text-light);letter-spacing:1px;display:block;margin-bottom:5px;">닉네임</label>
+        <input id="iq-nickname" type="text" placeholder="닉네임을 입력하세요" maxlength="10"
+          style="width:100%;padding:9px 12px;border:1.5px solid var(--cream-dark);border-radius:6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--text-dark);outline:none;">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:11px;color:var(--text-light);letter-spacing:1px;display:block;margin-bottom:5px;">비밀번호 <span style="font-size:10px;font-weight:300;">(수정·삭제 시 필요해요)</span></label>
+        <input id="iq-pw" type="password" placeholder="숫자 4자리" maxlength="4" pattern="[0-9]*" inputmode="numeric"
+          style="width:100%;padding:9px 12px;border:1.5px solid var(--cream-dark);border-radius:6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--text-dark);outline:none;">
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="font-size:11px;color:var(--text-light);letter-spacing:1px;display:block;margin-bottom:5px;">내용</label>
+        <textarea id="iq-content" placeholder="문의하실 내용이나 건의사항을 자유롭게 적어주세요 😊" maxlength="500" rows="5"
+          style="width:100%;padding:9px 12px;border:1.5px solid var(--cream-dark);border-radius:6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--text-dark);outline:none;resize:none;line-height:1.6;"></textarea>
+        <div style="text-align:right;font-size:10px;color:var(--text-light);margin-top:3px;" id="charCount">0 / 500</div>
+      </div>
+      <button onclick="submitPost()"
+        style="width:100%;background:var(--brown-deep);color:var(--cream);border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:500;font-family:'Noto Sans KR',sans-serif;cursor:pointer;">
+        문의 남기기
+      </button>
+    </div>
+    <div style="margin-top:10px;background:var(--cream-dark);border-radius:6px;padding:10px 14px;font-size:11px;color:var(--text-light);font-weight:300;line-height:1.6;border-left:3px solid var(--brown-pale);">
+      📌 문의 내용은 모든 방문자에게 공개돼요 · 개인정보는 적지 않도록 해주세요
+    </div>
+  </div>
+
+  <!-- 관리자 탭 -->
+  <div id="iq-admin" style="padding:14px 20px 0;display:none;">
+    <div id="admin-login-area">
+      <div style="background:white;border:1px solid var(--cream-dark);border-radius:10px;padding:16px;">
+        <div style="text-align:center;margin-bottom:14px;">
+          <span style="font-size:28px;display:block;margin-bottom:6px;">🔑</span>
+          <span style="font-size:14px;font-weight:500;color:var(--text-dark);">관리자 로그인</span>
+        </div>
+        <input id="admin-pw-input" type="password" placeholder="관리자 비밀번호" maxlength="20"
+          style="width:100%;padding:9px 12px;border:1.5px solid var(--cream-dark);border-radius:6px;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--text-dark);outline:none;margin-bottom:10px;">
+        <button onclick="adminLogin()"
+          style="width:100%;background:var(--brick);color:white;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:500;font-family:'Noto Sans KR',sans-serif;cursor:pointer;">
+          로그인
+        </button>
+        <div id="admin-login-err" style="text-align:center;font-size:11px;color:var(--brick);margin-top:8px;display:none;">비밀번호가 올바르지 않아요</div>
+      </div>
+    </div>
+    <div id="admin-panel" style="display:none;">
+      <div style="background:var(--brown-deep);border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:13px;color:var(--cream);font-weight:500;">🔓 관리자 모드</span>
+        <span onclick="adminLogout()" style="font-size:11px;color:var(--brown-pale);cursor:pointer;font-weight:300;">로그아웃</span>
+      </div>
+      <div id="admin-post-list"></div>
+    </div>
+  </div>
+
   <div class="bottom-space"></div>
 </div>
 
@@ -764,9 +928,9 @@ function renderGames(list) {
     return;
   }
   el.innerHTML = list.map((g, i) => {
-    const stars = [1,2,3,4,5].map(s =>
-      `<span class="star" style="color:${s<=g.diff?'var(--star-on)':'var(--star-off)'}">★</span>`
-    ).join('');
+  const DIFF_LABEL = ['','입문','초급','중급','고급','전문가'];
+  const DIFF_ICON  = ['','🟢','🔵','🟡','🔴','⚫'];
+  const diffBadge = `<span class="diff-badge diff-${g.diff}">${DIFF_ICON[g.diff]} 난이도 ${DIFF_LABEL[g.diff]}</span>`;
     const isSolo = g.min === 1;
     return `<div class="game-card" id="gc${i}" onclick="toggleCard(${i})">
       <div class="game-header">
@@ -775,7 +939,7 @@ function renderGames(list) {
           <span class="game-name">${g.name}</span>
           <div class="game-meta">
             <span class="meta-people">👥 ${g.people}</span>
-            <div class="stars">${stars}</div>
+            ${diffBadge}
           </div>
         </div>
         <span class="game-arrow">▼</span>
@@ -796,6 +960,170 @@ function toggleCard(i) {
 }
 
 applyFilter();
-</script>
+
+// ── 룸별 주문 ──
+const ROOM_URLS = {
+  1: 'https://toss.place/_t/qryGTWrrzToZ',
+  2: 'https://toss.place/_t/qryGTWrrzmX6',
+  3: 'https://toss.place/_t/qryGTWrrzRrr',
+  4: 'https://toss.place/_t/qryGTWrrzT07',
+  5: 'https://toss.place/_t/qryGTWrrzpaa',
+  6: 'https://toss.place/_t/qryGTWrrzQj2',
+  7: 'https://toss.place/_t/qryGTWrrzpik',
+  8: 'https://toss.place/_t/qryGTWrrzQ4o',
+};
+function orderRoom(n) {
+  window.open(ROOM_URLS[n], '_blank');
+}
+
+// ── 문의·건의 ──
+const ADMIN_PW = 'onna1234'; // ← 원하시는 비밀번호로 바꾸세요
+let isAdmin = false;
+
+function getPosts() {
+  try { return JSON.parse(localStorage.getItem('onna_posts') || '[]'); } catch(e) { return []; }
+}
+function savePosts(posts) {
+  localStorage.setItem('onna_posts', JSON.stringify(posts));
+}
+
+function showIqTab(tab) {
+  ['list','write','admin'].forEach(t => {
+    const el = document.getElementById('iq-'+t);
+    const tabEl = document.getElementById('tab-'+t);
+    if (el) el.style.display = t === tab ? 'block' : 'none';
+    if (tabEl) {
+      tabEl.style.background = t === tab ? 'var(--brown-deep)' : 'white';
+      tabEl.style.color = t === tab ? 'var(--cream)' : 'var(--text-light)';
+    }
+  });
+  if (tab === 'list') renderPosts();
+  if (tab === 'admin' && isAdmin) renderAdminPosts();
+}
+
+function renderPosts() {
+  const posts = getPosts();
+  const list = document.getElementById('postList');
+  const empty = document.getElementById('emptyMsg');
+  if (!posts.length) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  list.innerHTML = posts.slice().reverse().map((p, ri) => {
+    const i = posts.length - 1 - ri;
+    return `<div style="background:white;border:1px solid var(--cream-dark);border-radius:10px;margin-bottom:10px;overflow:hidden;">
+      <div style="padding:13px 14px 10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:13px;font-weight:500;color:var(--text-dark);">👤 ${escHtml(p.nickname)}</span>
+          <span style="font-size:10px;color:var(--text-light);font-weight:300;">${p.date}</span>
+        </div>
+        <div style="font-size:13px;color:var(--text-dark);line-height:1.7;font-weight:300;white-space:pre-wrap;">${escHtml(p.content)}</div>
+      </div>
+      ${p.reply ? `<div style="background:var(--cream-dark);border-top:1px solid var(--cream-dark);padding:11px 14px;">
+        <div style="font-size:10px;color:var(--brick);font-weight:500;margin-bottom:4px;">🏪 온나 답변</div>
+        <div style="font-size:12px;color:var(--text-mid);line-height:1.7;font-weight:300;white-space:pre-wrap;">${escHtml(p.reply)}</div>
+      </div>` : `<div style="background:#FFFCF8;border-top:1px dashed var(--cream-dark);padding:9px 14px;font-size:11px;color:var(--text-light);font-weight:300;">답변 준비 중이에요 · 조금만 기다려주세요!</div>`}
+    </div>`;
+  }).join('');
+}
+
+function submitPost() {
+  const nickname = document.getElementById('iq-nickname').value.trim();
+  const pw = document.getElementById('iq-pw').value.trim();
+  const content = document.getElementById('iq-content').value.trim();
+  if (!nickname) { alert('닉네임을 입력해주세요'); return; }
+  if (!pw || pw.length !== 4 || isNaN(pw)) { alert('비밀번호는 숫자 4자리로 입력해주세요'); return; }
+  if (!content) { alert('내용을 입력해주세요'); return; }
+  const posts = getPosts();
+  const now = new Date();
+  posts.push({
+    id: Date.now(), nickname, pw, content, reply: '',
+    date: `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`
+  });
+  savePosts(posts);
+  document.getElementById('iq-nickname').value = '';
+  document.getElementById('iq-pw').value = '';
+  document.getElementById('iq-content').value = '';
+  document.getElementById('charCount').textContent = '0 / 500';
+  alert('문의가 등록되었어요! 😊');
+  showIqTab('list');
+}
+
+function adminLogin() {
+  const pw = document.getElementById('admin-pw-input').value;
+  if (pw === ADMIN_PW) {
+    isAdmin = true;
+    document.getElementById('admin-login-area').style.display = 'none';
+    document.getElementById('admin-panel').style.display = 'block';
+    document.getElementById('admin-login-err').style.display = 'none';
+    renderAdminPosts();
+  } else {
+    document.getElementById('admin-login-err').style.display = 'block';
+  }
+}
+
+function adminLogout() {
+  isAdmin = false;
+  document.getElementById('admin-login-area').style.display = 'block';
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('admin-pw-input').value = '';
+}
+
+function renderAdminPosts() {
+  const posts = getPosts();
+  const el = document.getElementById('admin-post-list');
+  if (!posts.length) { el.innerHTML = '<div style="text-align:center;padding:30px;color:var(--text-light);font-size:13px;">아직 문의가 없어요</div>'; return; }
+  el.innerHTML = posts.slice().reverse().map((p, ri) => {
+    const i = posts.length - 1 - ri;
+    return `<div style="background:white;border:1px solid var(--cream-dark);border-radius:10px;margin-bottom:12px;overflow:hidden;">
+      <div style="padding:12px 14px 10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <span style="font-size:13px;font-weight:500;color:var(--text-dark);">👤 ${escHtml(p.nickname)}</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="font-size:10px;color:var(--text-light);">${p.date}</span>
+            <span onclick="adminDelete(${i})" style="font-size:10px;color:var(--brick);cursor:pointer;">삭제</span>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--text-dark);line-height:1.7;font-weight:300;white-space:pre-wrap;margin-bottom:10px;">${escHtml(p.content)}</div>
+        <div style="font-size:11px;color:var(--text-light);font-weight:300;margin-bottom:6px;">✏️ 답변 작성</div>
+        <textarea id="reply-${i}" rows="3" placeholder="답변을 입력하세요"
+          style="width:100%;padding:8px 10px;border:1.5px solid var(--cream-dark);border-radius:6px;font-family:'Noto Sans KR',sans-serif;font-size:12px;color:var(--text-dark);outline:none;resize:none;line-height:1.6;">${escHtml(p.reply||'')}</textarea>
+        <button onclick="saveReply(${i})"
+          style="width:100%;background:var(--brick);color:white;border:none;border-radius:6px;padding:9px;font-size:12px;font-weight:500;font-family:'Noto Sans KR',sans-serif;cursor:pointer;margin-top:6px;">
+          답변 ${p.reply ? '수정' : '등록'}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function saveReply(i) {
+  const posts = getPosts();
+  const reply = document.getElementById('reply-'+i).value.trim();
+  if (!reply) { alert('답변 내용을 입력해주세요'); return; }
+  posts[i].reply = reply;
+  savePosts(posts);
+  alert('답변이 등록되었어요!');
+  renderAdminPosts();
+}
+
+function adminDelete(i) {
+  if (!confirm('이 문의를 삭제할까요?')) return;
+  const posts = getPosts();
+  posts.splice(i, 1);
+  savePosts(posts);
+  renderAdminPosts();
+}
+
+function escHtml(str) {
+  return (str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const ta = document.getElementById('iq-content');
+  if (ta) ta.addEventListener('input', () => {
+    document.getElementById('charCount').textContent = ta.value.length + ' / 500';
+  });
+  renderPosts();
+});
+
 </body>
 </html>
